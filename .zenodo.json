@@ -1,0 +1,29 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "A positive share of the integers is not a square plus a palindrome",
+  "description": "Lean 4 + Mathlib formalization (square-plus-palindrome-positive-share; 24 compared theorems, zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "number theory",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/square-plus-palindrome-positive-share",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

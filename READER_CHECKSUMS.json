@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "911291d4bbbe6ec3fb6db2afce2e8328479c1b4cb6b96e489e242199ec770329",
+      "source_lines": 18,
+      "reader_sha256": "56df98b74e6ab58fce73ea7de21218ac92297d5930f1a42c71ba3f1c4506b4c6",
+      "reader_lines": 20,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SquarePlusPalindromePositiveShare/fidelity.json",
+      "source_sha256": "3835510cebdfbf56e7938ff0acb5d206ee86c346cd291711a00e0cfa6afdf7a2",
+      "source_lines": 496,
+      "reader_sha256": "baafa9fd28a702392958747d60b63b31d66b904fe438beaf9c32a95c48086022",
+      "reader_lines": 483,
+      "summary": "6 internal workflow fields removed"
+    },
+    {
+      "path": "SquarePlusPalindromePositiveShare/receipt.json",
+      "source_sha256": "de65db172f616389b658a374c676be888202df93fd6cec9bf94001327a7a794a",
+      "source_lines": 2146,
+      "reader_sha256": "1762bbe6eb26af103feb90a57d6c7872913a0e3ca91ab10cba11e3c30366235d",
+      "reader_lines": 2142,
+      "summary": "4 internal workflow fields removed"
+    },
+    {
+      "path": "swh-archive.json",
+      "source_sha256": "a9c11e68e207111e2d97410feb1689978c13ac857e95e54cbc428831af351a32",
+      "source_lines": 8,
+      "reader_sha256": "486b03d5e1dd40cf5082fe631de4a849cefa6ef37fb6c9b9efcfc62a6d049bb0",
+      "reader_lines": 8,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

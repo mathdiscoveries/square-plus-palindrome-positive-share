@@ -1,0 +1,415 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.B",
+      "type": "ℕ → ℕ",
+      "value": "fun (h : ℕ) => 100 ^ h"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.Ecount",
+      "type": "ℕ → ℕ",
+      "value": "fun (X : ℕ) => (Finset.filter SquarePlusPalindromePositiveShare.InE (Finset.Icc 1 X)).card"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.InE",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => 0 < n ∧ ¬SquarePlusPalindromePositiveShare.InR n"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.InR",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∃ (k : ℕ) (P : ℕ), SquarePlusPalindromePositiveShare.IsPal P ∧ k ^ 2 + P = n"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.IsPal",
+      "type": "ℕ → Prop",
+      "value": "fun (P : ℕ) => (Nat.digits 10 P).Palindrome"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.S",
+      "type": "ℕ → ℕ",
+      "value": "fun (h : ℕ) => 10 ^ h"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.digitShare",
+      "type": "ℕ → ℝ",
+      "value": "fun (D : ℕ) =>\n  ↑(Finset.filter SquarePlusPalindromePositiveShare.InE (Finset.Ico (10 ^ (D - 1)) (10 ^ D))).card / ↑(9 * 10 ^ (D - 1))",
+      "value_typed": "fun (D : ℕ) =>\n  (↑(Finset.filter SquarePlusPalindromePositiveShare.InE (Finset.Ico (10 ^ (D - 1)) (10 ^ D))).card : ℝ) /\n    (↑(9 * 10 ^ (D - 1)) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.fixedPrefixPals",
+      "type": "ℕ → (t : ℕ) → (Fin t → ℕ) → Finset ℕ",
+      "value": "fun (j t : ℕ) (pref : Fin t → ℕ) =>\n  {P ∈ Finset.Ico (10 ^ (2 * j)) (10 ^ (2 * j + 1)) |\n    SquarePlusPalindromePositiveShare.IsPal P ∧ ∀ (i : Fin t), (Nat.digits 10 P)[↑i]? = some (pref i)}",
+      "value_typed": "fun (j t : ℕ) (pref : Fin t → ℕ) =>\n  {P ∈ Finset.Ico (10 ^ (2 * j)) (10 ^ (2 * j + 1)) |\n    SquarePlusPalindromePositiveShare.IsPal P ∧ ∀ (i : Fin t), (Nat.digits 10 P)[(↑i : ℕ)]? = some (pref i)}"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.nonSqMod11",
+      "type": "Finset ℕ",
+      "value": "{2, 6, 7, 8, 10}"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.oddLeadPals",
+      "type": "ℕ → Finset ℕ → Finset ℕ",
+      "value": "fun (j : ℕ) (A : Finset ℕ) =>\n  {P ∈ Finset.Ico (10 ^ (2 * j)) (10 ^ (2 * j + 1)) | SquarePlusPalindromePositiveShare.IsPal P ∧ P % 10 ∈ A}"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.rootClassesMod11",
+      "type": "ℕ → ℕ",
+      "value": "fun (r : ℕ) => {a ∈ Finset.range 11 | (a ^ 2 + r) % 11 ∈ SquarePlusPalindromePositiveShare.nonSqMod11}.card"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.shellE",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (h : ℕ) =>\n  {n ∈ Finset.range (SquarePlusPalindromePositiveShare.B h) |\n    SquarePlusPalindromePositiveShare.B h ≤ 10 * n ∧ SquarePlusPalindromePositiveShare.InE n}"
+    },
+    {
+      "kind": "def",
+      "name": "SquarePlusPalindromePositiveShare.upperStripE",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (h : ℕ) =>\n  {n ∈ Finset.range (SquarePlusPalindromePositiveShare.B h) |\n    SquarePlusPalindromePositiveShare.B h ≤ 2 * n ∧\n      n % 11 ∈ SquarePlusPalindromePositiveShare.nonSqMod11 ∧ SquarePlusPalindromePositiveShare.InE n}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.digitShare",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.digitShare",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma1_2_eligible_pal",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_block",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_one_digit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.oddLeadPals",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.rootClassesMod11",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_b_real",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_b_real",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_c",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_d",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_a_liminf",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_even_liminf",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_16",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_20",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_odd_19",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_lower_density",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_odd_liminf",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.upperStripE",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SquarePlusPalindromePositiveShare.lemma1_1_even_pal_dvd_11",
+      "statement": "∀ (P : ℕ), SquarePlusPalindromePositiveShare.IsPal P → Even (Nat.digits 10 P).length → 11 ∣ P",
+      "statement_sha256": "44c7bba99a4fa3d04e777c06b67b55db768563245c3869d09f1099101a996c7a"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.lemma1_2_eligible_count",
+      "statement": "∀ (h : ℕ), 1 ≤ h → {P ∈ Finset.range (SquarePlusPalindromePositiveShare.B h) | 10 * P < SquarePlusPalindromePositiveShare.B h ∧ SquarePlusPalindromePositiveShare.IsPal P ∧ 1 ≤ P ∧ Odd (Nat.digits 10 P).length}.card + 1 = SquarePlusPalindromePositiveShare.S h",
+      "statement_sha256": "19e897e48c9655c11f0cabaa266b77aa09038e6f564a54b63a07b2d13734b02d"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.lemma1_2_eligible_pal",
+      "statement": "∀ (h n k P : ℕ), 1 ≤ h → SquarePlusPalindromePositiveShare.B h ≤ 2 * n → n < SquarePlusPalindromePositiveShare.B h → n % 11 ∈ SquarePlusPalindromePositiveShare.nonSqMod11 → SquarePlusPalindromePositiveShare.IsPal P → k ^ 2 + P = n → Odd (Nat.digits 10 P).length ∧ 1 ≤ P ∧ 10 * P < SquarePlusPalindromePositiveShare.B h ∧ SquarePlusPalindromePositiveShare.B h ≤ 2 * (k ^ 2 + P) ∧ k ^ 2 + P < SquarePlusPalindromePositiveShare.B h",
+      "statement_sha256": "e73251fa81cd96235ff58bcf0ff7af3e9dfcadac1edafeb86a5937acab546a4c"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.lemma1_3_root_span",
+      "statement": "∀ (s P k₁ k₂ : ℕ), 10 * P < s ^ 2 → s ^ 2 ≤ 2 * (k₁ ^ 2 + P) → k₂ ^ 2 + P < s ^ 2 → k₁ < k₂ → 60 * k₂ < 19 * s + 60 * k₁",
+      "statement_sha256": "55e32077137745dba54bc30ee10c28e41e2d87a86e671d3f1a43f03dfddbc441"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.lemma1_4_root_classes_le",
+      "statement": "∀ (r : ℕ), SquarePlusPalindromePositiveShare.rootClassesMod11 r ≤ 6",
+      "statement_sha256": "1a7fdf6c758a48f097189d67c609a6d1800ea934704dd38ebdbd071735a7f9b6"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.lemma1_4_root_classes_table",
+      "statement": "List.map SquarePlusPalindromePositiveShare.rootClassesMod11 (List.range 11) = [0, 6, 5, 6, 6, 6, 5, 5, 5, 6, 5]",
+      "statement_sha256": "eac993cb657cc5bd42abab6794072550d59b1b45316ed010bf59d689ced02370"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SquarePlusPalindromePositiveShare.lemma2_1_block",
+      "statement": "∀ (j : ℕ) (A : Finset ℕ), 1 ≤ j → A.Nonempty → A ⊆ Finset.Icc 1 9 → (SquarePlusPalindromePositiveShare.oddLeadPals j A).card = A.card * 10 ^ j ∧ ∀ r < 11, |11 * ↑{P ∈ SquarePlusPalindromePositiveShare.oddLeadPals j A | P % 11 = r}.card - ↑(SquarePlusPalindromePositiveShare.oddLeadPals j A).card| ≤ 11",
+      "statement_sha256": "975846d3ec724774136a772efab0d9a6833fd981f4e3538c90b240d12548cbd3",
+      "statement_typed": "∀ (j : ℕ) (A : Finset ℕ), 1 ≤ j → A.Nonempty → A ⊆ Finset.Icc 1 9 → (SquarePlusPalindromePositiveShare.oddLeadPals j A).card = A.card * 10 ^ j ∧ ∀ r < 11, |11 * (↑{P ∈ SquarePlusPalindromePositiveShare.oddLeadPals j A | P % 11 = r}.card : ℤ) - (↑(SquarePlusPalindromePositiveShare.oddLeadPals j A).card : ℤ)| ≤ 11"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
+      "statement": "∀ (j t : ℕ) (pref : Fin t → ℕ), 1 ≤ t → t ≤ j → (∀ (h : 0 < t), 1 ≤ pref ⟨0, h⟩ ∧ pref ⟨0, h⟩ ≤ 9) → (∀ (i : Fin t), pref i ≤ 9) → (SquarePlusPalindromePositiveShare.fixedPrefixPals j t pref).card = 10 ^ (j + 1 - t) ∧ ∀ r < 11, |11 * ↑{P ∈ SquarePlusPalindromePositiveShare.fixedPrefixPals j t pref | P % 11 = r}.card - ↑(SquarePlusPalindromePositiveShare.fixedPrefixPals j t pref).card| ≤ 10",
+      "statement_sha256": "37888c0e6d93fde872537b4df61f512f2778bd44f206107115e29781c64e6a39",
+      "statement_typed": "∀ (j t : ℕ) (pref : Fin t → ℕ), 1 ≤ t → t ≤ j → (∀ (h : 0 < t), 1 ≤ pref ⟨0, h⟩ ∧ pref ⟨0, h⟩ ≤ 9) → (∀ (i : Fin t), pref i ≤ 9) → (SquarePlusPalindromePositiveShare.fixedPrefixPals j t pref).card = 10 ^ (j + 1 - t) ∧ ∀ r < 11, |11 * (↑{P ∈ SquarePlusPalindromePositiveShare.fixedPrefixPals j t pref | P % 11 = r}.card : ℤ) - (↑(SquarePlusPalindromePositiveShare.fixedPrefixPals j t pref).card : ℤ)| ≤ 10"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "SquarePlusPalindromePositiveShare.lemma2_1_one_digit",
+      "statement": "∀ r < 11, |11 * ↑{P ∈ Finset.range 10 | P % 11 = r}.card - 10| ≤ 11 ∧ |11 * ↑{P ∈ Finset.Icc 1 9 | P % 11 = r}.card - 9| ≤ 11",
+      "statement_sha256": "06f12f831789c7c741a617b1667dada913c0ad56416a5b0260eb0a7fb9b440df",
+      "statement_typed": "∀ r < 11, |11 * (↑{P ∈ Finset.range 10 | P % 11 = r}.card : ℤ) - 10| ≤ 11 ∧ |11 * (↑{P ∈ Finset.Icc 1 9 | P % 11 = r}.card : ℤ) - 9| ≤ 11"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem1_a",
+      "statement": "∀ (h : ℕ), 1 ≤ h → 6 * SquarePlusPalindromePositiveShare.B h + 110 ≤ 110 * (SquarePlusPalindromePositiveShare.upperStripE h).card + 641 * SquarePlusPalindromePositiveShare.S h",
+      "statement_sha256": "fc0f509dcba8608e680e7f013d8305b5b0740d9e8a359c647fb4232474cb63e5"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem1_b_nat",
+      "statement": "∀ (h X : ℕ), 1 ≤ h → SquarePlusPalindromePositiveShare.B h ≤ X → 6 * SquarePlusPalindromePositiveShare.B h + 110 ≤ 110 * SquarePlusPalindromePositiveShare.Ecount X + 641 * SquarePlusPalindromePositiveShare.S h",
+      "statement_sha256": "9e0b0e494bebbcc79d78aa3bc1fd534eb30f42496220b460a7ec0cf9992edd62"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SquarePlusPalindromePositiveShare.theorem1_b_real",
+      "statement": "∀ (X : ℝ), 100 ≤ X → 3 / 5500 * X - 641 / 110 * √X + 1 ≤ ↑(SquarePlusPalindromePositiveShare.Ecount ⌊X⌋₊)",
+      "statement_sha256": "ab5c5bd7910b7301a3dd55190fea0e6a1ef53253475fbac897e791b40dc236c5",
+      "statement_typed": "∀ (X : ℝ), 100 ≤ X → 3 / 5500 * X - 641 / 110 * √X + 1 ≤ (↑(SquarePlusPalindromePositiveShare.Ecount ⌊X⌋₊) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SquarePlusPalindromePositiveShare.theorem1_c",
+      "statement": "3 / 5500 ≤ Filter.liminf (fun (X : ℕ) => ↑(SquarePlusPalindromePositiveShare.Ecount X) / ↑X) Filter.atTop",
+      "statement_sha256": "bf5bb51091e50e70a5e9dba2f25d93d1d8fc95cdc3df9c403557b23cd148c590",
+      "statement_typed": "3 / 5500 ≤ Filter.liminf (fun (X : ℕ) => (↑(SquarePlusPalindromePositiveShare.Ecount X) : ℝ) / (↑X : ℝ)) Filter.atTop"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem1_d",
+      "statement": "2 / 33 ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h)) Filter.atTop",
+      "statement_sha256": "28d4ff6286d9448637a1dd96991fe9d967e2445b95c6900593525c4a3126d41d"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_a_liminf",
+      "statement": "1 / 40 ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h)) Filter.atTop",
+      "statement_sha256": "978cf912af5b60b8fb592a79343f63dd359d27bb2edfa0d0031a8277e952b9e7"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_a_source",
+      "statement": "∀ (h : ℕ), 4 ≤ h → 9 * SquarePlusPalindromePositiveShare.B h ≤ 400 * (SquarePlusPalindromePositiveShare.shellE h).card + (1504 * h + 3898) * SquarePlusPalindromePositiveShare.S h + 22000 * h + 24000",
+      "statement_sha256": "d68d480171539d8269be4b97261dd7938cdf2185c9450320f496947b66b5d992"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_a_tight",
+      "statement": "∀ (h : ℕ), 4 ≤ h → 99 * SquarePlusPalindromePositiveShare.B h ≤ 4400 * (SquarePlusPalindromePositiveShare.shellE h).card + (16544 * h + 41374) * SquarePlusPalindromePositiveShare.S h + 242000 * h + 242000",
+      "statement_sha256": "f808a2085344bb03978103c7fea795c52bf7981b77274af09e23a353d3aa7e69"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_b_even_liminf",
+      "statement": "11435 / 100000 ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h)) Filter.atTop",
+      "statement_sha256": "984e0f9803038a86f70410daffb2bf320b994bda83fb49bc5628ee546570d9fb"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_16",
+      "statement": "∀ (h : ℕ), 8 ≤ h → 11275 / 100000 ≤ SquarePlusPalindromePositiveShare.digitShare (2 * h)",
+      "statement_sha256": "9930569892b4148079669c2e1c149dd756058f624ad9817619527b127d55fdc7"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_20",
+      "statement": "∀ (h : ℕ), 10 ≤ h → 11434 / 100000 ≤ SquarePlusPalindromePositiveShare.digitShare (2 * h)",
+      "statement_sha256": "b5212c1b1aab58698b1bfa0bce6c932cce41724a8a326217f4402dd98b8bf1df"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_b_finite_odd_19",
+      "statement": "∀ (h : ℕ), 9 ≤ h → 1781 / 100000 ≤ SquarePlusPalindromePositiveShare.digitShare (2 * h + 1)",
+      "statement_sha256": "376f8fd1dc2635e081ab3ba07dd897ff5dcd6b5bf0625aa6ffb13a2c56c3bb30"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SquarePlusPalindromePositiveShare.theorem2_b_lower_density",
+      "statement": "837 / 281941 ≤ Filter.liminf (fun (X : ℕ) => ↑(SquarePlusPalindromePositiveShare.Ecount X) / ↑X) Filter.atTop",
+      "statement_sha256": "c1e6fba7b2a4ab2d4191689f5fd97db33b606de262632a84ab4757065ccb1a03",
+      "statement_typed": "837 / 281941 ≤ Filter.liminf (fun (X : ℕ) => (↑(SquarePlusPalindromePositiveShare.Ecount X) : ℝ) / (↑X : ℝ)) Filter.atTop"
+    },
+    {
+      "name": "SquarePlusPalindromePositiveShare.theorem2_b_odd_liminf",
+      "statement": "1786 / 100000 ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h + 1)) Filter.atTop",
+      "statement_sha256": "11f1c977e6c044fee2329b6d37fa05e70f286876da1e69f2d783c36e91d9c9d2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
+      "statement": "∀ (e o : ℝ), 0 < e → 0 < o → e ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h)) Filter.atTop → o ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h + 1)) Filter.atTop → min ((10 * e + o) / (11 * (10 - 9 * o))) ((10 * o + e) / (11 * (10 - 9 * e))) ≤ Filter.liminf (fun (X : ℕ) => ↑(SquarePlusPalindromePositiveShare.Ecount X) / ↑X) Filter.atTop",
+      "statement_sha256": "2e67bd83da1031c50178178350edf0583781dd5cd9cb5c14d0da78006fe72b07",
+      "statement_typed": "∀ (e o : ℝ), 0 < e → 0 < o → e ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h)) Filter.atTop → o ≤ Filter.liminf (fun (h : ℕ) => SquarePlusPalindromePositiveShare.digitShare (2 * h + 1)) Filter.atTop → min ((10 * e + o) / (11 * (10 - 9 * o))) ((10 * o + e) / (11 * (10 - 9 * e))) ≤ Filter.liminf (fun (X : ℕ) => (↑(SquarePlusPalindromePositiveShare.Ecount X) : ℝ) / (↑X : ℝ)) Filter.atTop"
+    }
+  ]
+}

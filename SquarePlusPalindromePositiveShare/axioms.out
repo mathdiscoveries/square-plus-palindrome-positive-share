@@ -1,0 +1,28 @@
+'SquarePlusPalindromePositiveShare.lemma1_1_even_pal_dvd_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma1_2_eligible_pal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma1_2_eligible_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma1_3_root_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma1_4_root_classes_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma1_4_root_classes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem1_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem1_b_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem1_b_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem1_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem1_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma2_1_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma2_1_one_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_a_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_a_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_a_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_b_finite_even_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_b_finite_even_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_b_finite_odd_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_b_even_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_b_odd_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquarePlusPalindromePositiveShare.theorem2_b_lower_density' depends on axioms: [propext, Classical.choice, Quot.sound]

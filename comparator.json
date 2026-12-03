@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SquarePlusPalindromePositiveShare.lemma1_1_even_pal_dvd_11",
+    "SquarePlusPalindromePositiveShare.lemma1_2_eligible_pal",
+    "SquarePlusPalindromePositiveShare.lemma1_2_eligible_count",
+    "SquarePlusPalindromePositiveShare.lemma1_3_root_span",
+    "SquarePlusPalindromePositiveShare.lemma1_4_root_classes_table",
+    "SquarePlusPalindromePositiveShare.lemma1_4_root_classes_le",
+    "SquarePlusPalindromePositiveShare.theorem1_a",
+    "SquarePlusPalindromePositiveShare.theorem1_b_nat",
+    "SquarePlusPalindromePositiveShare.theorem1_b_real",
+    "SquarePlusPalindromePositiveShare.theorem1_c",
+    "SquarePlusPalindromePositiveShare.theorem1_d",
+    "SquarePlusPalindromePositiveShare.lemma2_1_block",
+    "SquarePlusPalindromePositiveShare.lemma2_1_one_digit",
+    "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
+    "SquarePlusPalindromePositiveShare.theorem2_a_tight",
+    "SquarePlusPalindromePositiveShare.theorem2_a_source",
+    "SquarePlusPalindromePositiveShare.theorem2_a_liminf",
+    "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_16",
+    "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_20",
+    "SquarePlusPalindromePositiveShare.theorem2_b_finite_odd_19",
+    "SquarePlusPalindromePositiveShare.theorem2_b_even_liminf",
+    "SquarePlusPalindromePositiveShare.theorem2_b_odd_liminf",
+    "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
+    "SquarePlusPalindromePositiveShare.theorem2_b_lower_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

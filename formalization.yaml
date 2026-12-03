@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A positive share of the integers is not a square plus a palindrome"
+  description: "Let E be the set of positive integers not expressible as k^2 + P with k >= 0 and P a base-10 palindrome. This Lean 4 + Mathlib formalization proves in pure kernel (zero sorry, zero native_decide, standard axioms only) that E has positive lower asymptotic density. An elementary upper-strip argument establishes |E ∩ [1, ⌊X⌋]| >= (3/5500) X - (641/110) sqrt(X) + 1 for real X >= 100, lower density >= 3/5500, and even-digit shell share liminf >= 2/33. A mod-11 equidistribution argument establishes an independent full-shell floor of 1/40. A 10-band, mod-110 partition proof sharpens the limiting shell share floors to 11435/100000 along even digit lengths and 1786/100000 along odd digit lengths (with explicit finite floors from D = 16, 19, and 20), yielding lower density >= 837/281941. Companion archive: https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11A63"]
+
+sources:
+  - title: "A positive share of the integers is not a square plus a palindrome"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
+    type: paper
+    location: "https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion write-up states the results formalized by the 24 compared theorems and proves Sections 1-2 and the density envelope by hand while basing the Theorem 2(b) shell floors on finite certificates; this Lean 4 package proves all 24 theorems unconditionally in pure kernel. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization of all 24 compared theorems covering Sections 0-3 (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Generated and checked by AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud compute"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via SquarePlusPalindromePositiveShare/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SquarePlusPalindromePositiveShare"
+  theorems:
+    - name: "lemma1_1_even_pal_dvd_11"
+      informal: "**Lemma 1.1**: every base-10 palindrome of even length is divisible by 11."
+    - name: "lemma1_2_eligible_pal"
+      informal: "**Lemma 1.2 (structure)**: any palindrome `P` occurring in a representation `n = k^2 + P` of an upper-strip element with `n mod 11 ∈ N` has odd length, `1 ≤ P < B/10`, and `B/2 - P ≤ k^2 < B - P`."
+    - name: "lemma1_2_eligible_count"
+      informal: "**Lemma 1.2 (count)**: there are exactly `S(h) - 1` eligible positive odd-length palindromes strictly below `B(h)/10`."
+    - name: "lemma1_3_root_span"
+      informal: "**Lemma 1.3 (root span, square-root-free)**: for `10 * P < s^2`, if `k₁ < k₂` satisfy `s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then `60 * k₂ < 19 * s + 60 * k₁`."
+    - name: "lemma1_4_root_classes_table"
+      informal: "**Lemma 1.4 (table)**: `(g_0, ..., g_10) = (0, 6, 5, 6, 6, 6, 5, 5, 5, 6, 5)`."
+    - name: "lemma1_4_root_classes_le"
+      informal: "**Lemma 1.4 (bound)**: `g_r ≤ 6` for every `r`."
+    - name: "theorem1_a"
+      informal: "**Theorem 1(a)**: for every `h ≥ 1`, the upper strip `[B/2, B)` contains at least `(3/55) B - (641/110) S + 1` elements of `E` with residue modulo 11 in `N`."
+    - name: "theorem1_b_nat"
+      informal: "**Theorem 1(b) (`ℕ` step form)**: for `h ≥ 1` and `100^h ≤ X`, `110 * |E ∩ [1, X]| + 641 * 10^h ≥ 6 * 100^h + 110`."
+    - name: "theorem1_b_real"
+      informal: "**Theorem 1(b) (`ℝ` smooth form)**: for every real `X ≥ 100`, `|E ∩ [1, ⌊X⌋]| ≥ (3/5500) X - (641/110) √X + 1`."
+    - name: "theorem1_c"
+      informal: "**Theorem 1(c)**: the lower density of `E` is at least `3/5500`."
+    - name: "theorem1_d"
+      informal: "**Theorem 1(d)**: the `liminf`, over even `D`, of the share of `D`-digit integers in `E` is at least `2/33`."
+    - name: "lemma2_1_block"
+      informal: "**Lemma 2.1 (block form)**: for `j ≥ 1` and nonempty `A ⊆ {1, ..., 9}`, `|Π| = |A| · 10^j` and `|11 · #{P ∈ Π : P ≡ r (mod 11)} - |Π|| ≤ 11` for every `r < 11`."
+    - name: "lemma2_1_one_digit"
+      informal: "**Lemma 2.1 (one-digit form)**: both `{0, ..., 9}` and `{1, ..., 9}` have residue-class deviations modulo 11 at most `1` (`|11 · c - |Π|| ≤ 11`)."
+    - name: "lemma2_1_fixed_prefix"
+      informal: "**Lemma 2.1 (fixed-prefix form)**: fixing the first (and last) `t` digits (`1 ≤ t ≤ j`) with leading digit in `1..9` yields `10^(j + 1 - t)` palindromes with residue-class deviation modulo 11 at most `10/11` (`|11 · c - |Π|| ≤ 10`)."
+    - name: "theorem2_a_tight"
+      informal: "**Theorem 2(a) (tight proof constant)**: keeping `M₁ = S/2 - 1` exact gives `4400 * |shellE h| + (16544 * h + 41374) * S + 242000 * h + 242000 ≥ 99 * B` for `h ≥ 4`."
+    - name: "theorem2_a_source"
+      informal: "**Theorem 2(a) (source statement constant)**: exact match to the companion write-up's `(9/400) B - [5S + 55(h + 1) + 5 + 5(0.752 h + 0.949) S]` cleared by `400`."
+    - name: "theorem2_a_liminf"
+      informal: "**Theorem 2(a) (`liminf` corollary)**: the `liminf`, over even `D`, of the share of `D`-digit integers in `E` is at least `1/40`."
+    - name: "theorem2_b_finite_even_16"
+      informal: "**Theorem 2(b) (finite even floor at `D = 16`+)**: for every `h ≥ 8`, `s(2h) ≥ 11275/100000`."
+    - name: "theorem2_b_finite_even_20"
+      informal: "**Theorem 2(b) (finite even floor at `D = 20`+)**: for every `h ≥ 10`, `s(2h) ≥ 11434/100000`."
+    - name: "theorem2_b_finite_odd_19"
+      informal: "**Theorem 2(b) (finite odd floor at `D = 19`+)**: for every `h ≥ 9`, `s(2h + 1) ≥ 1781/100000`."
+    - name: "theorem2_b_even_liminf"
+      informal: "**Theorem 2(b) (even-shell `liminf`)**: `liminf` over even `D` of `s(D)` is at least `11435/100000`."
+    - name: "theorem2_b_odd_liminf"
+      informal: "**Theorem 2(b) (odd-shell `liminf`)**: `liminf` over odd `D` of `s(D)` is at least `1786/100000`."
+    - name: "theorem2_b_shell_floors_to_density"
+      informal: "**Theorem 2(b) (shell-floors-to-lower-density envelope)**: if even and odd shell shares have `liminf` at least `e > 0` and `o > 0`, the lower density of `E` is at least `min((10e + o)/(11(10 - 9o)), (10o + e)/(11(10 - 9e)))`."
+    - name: "theorem2_b_lower_density"
+      informal: "**Theorem 2(b) (lower asymptotic density)**: the lower density of `E` is at least `837/281941`."
