@@ -20,6 +20,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24768981",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/square-plus-palindrome-positive-share",
       "relation": "isSupplementTo",
       "resource_type": "other"

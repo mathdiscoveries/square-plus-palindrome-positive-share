@@ -18,12 +18,12 @@ sources:
   - title: "A positive share of the integers is not a square plus a palindrome"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
+    id: "https://doi.org/10.5281/zenodo.24768981"
     type: paper
-    location: "https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
+    location: "https://doi.org/10.5281/zenodo.24768981"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion write-up states the results formalized by the 24 compared theorems and proves Sections 1-2 and the density envelope by hand while basing the Theorem 2(b) shell floors on finite certificates; this Lean 4 package proves all 24 theorems unconditionally in pure kernel. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion write-up states the results formalized by the 24 compared theorems and proves Sections 1-2 and the density envelope by hand while basing the Theorem 2(b) shell floors on finite certificates; this Lean 4 package proves all 24 theorems unconditionally in pure kernel. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/square-plus-palindrome-positive-share."
 
 related_formalizations: []
 
