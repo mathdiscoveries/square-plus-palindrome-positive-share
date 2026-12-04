@@ -28,6 +28,11 @@
       "identifier": "https://mathdiscoveries.org/results/square-plus-palindrome-positive-share",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.1090/mcom/3221",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

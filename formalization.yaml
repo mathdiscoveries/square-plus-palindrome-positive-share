@@ -24,6 +24,29 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion write-up states the results formalized by the 24 compared theorems and proves Sections 1-2 and the density envelope by hand while basing the Theorem 2(b) shell floors on finite certificates; this Lean 4 package proves all 24 theorems unconditionally in pure kernel. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/square-plus-palindrome-positive-share."
+  - title: "Every positive integer is a sum of three palindromes"
+    authors:
+      - "J. Cilleruelo"
+      - "F. Luca"
+      - "L. Baxter"
+    id: "https://doi.org/10.1090/mcom/3221"
+    type: paper
+    location: "Math. Comp. 87 (2018), no. 314, 3023-3055; arXiv:1602.06208"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source establishing additive palindrome representations in every base g >= 5 (distinct from the companion paper)."
+  - title: "Quotients of Palindromic and Antipalindromic Numbers"
+    authors:
+      - "J. H. Bai"
+      - "J. Meleshko"
+      - "S. Riasat"
+      - "J. Shallit"
+    id: "https://arxiv.org/abs/2202.13694"
+    type: paper
+    location: "arXiv:2202.13694 (2022)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source studying density bounds for palindromic number sets (distinct from the companion paper)."
 
 related_formalizations: []
 
