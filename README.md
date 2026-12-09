@@ -15,8 +15,8 @@ lake build
 
 ## Prior Work and Antecedents
 
-- **J. Cilleruelo, F. Luca, and L. Baxter**, *"Every positive integer is a sum of three palindromes"* (`https://doi.org/10.1090/mcom/3221`) — Background source establishing additive palindrome representations in every base g >= 5 (distinct from the companion paper).
-- **J. H. Bai, J. Meleshko, S. Riasat, and J. Shallit**, *"Quotients of Palindromic and Antipalindromic Numbers"* (`https://arxiv.org/abs/2202.13694`) — Background source studying density bounds for palindromic number sets (distinct from the companion paper).
+- **J. Cilleruelo, F. Luca, L. Baxter**, *"Every positive integer is a sum of three palindromes"* ([arXiv:1602.06208](https://arxiv.org/abs/1602.06208), [doi:10.1090/mcom/3221](https://doi.org/10.1090/mcom/3221)) — Background source establishing additive palindrome representations in every base g >= 5 (distinct from the companion paper).
+- **J. H. Bai, J. Meleshko, S. Riasat, J. Shallit**, *"Quotients of Palindromic and Antipalindromic Numbers"* ([arXiv:2202.13694](https://arxiv.org/abs/2202.13694)) — Background source studying density bounds for palindromic number sets (distinct from the companion paper).
 
 ## Provenance and Review Status
 

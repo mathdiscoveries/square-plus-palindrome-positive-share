@@ -130,3 +130,5 @@ alignment:
       informal: "**Theorem 2(b) (shell-floors-to-lower-density envelope)**: if even and odd shell shares have `liminf` at least `e > 0` and `o > 0`, the lower density of `E` is at least `min((10e + o)/(11(10 - 9o)), (10o + e)/(11(10 - 9e)))`."
     - name: "theorem2_b_lower_density"
       informal: "**Theorem 2(b) (lower asymptotic density)**: the lower density of `E` is at least `837/281941`."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to J. Cilleruelo, and J. H. Bai and cited authors in sources."
