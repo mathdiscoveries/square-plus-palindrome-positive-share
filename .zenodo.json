@@ -30,7 +30,27 @@
       "resource_type": "other"
     },
     {
-      "identifier": "10.1090/mcom/3221",
+      "identifier": "https://doi.org/10.1090/mcom/3221",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00224-019-09929-9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/0025570X.1988.11977395",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1093/imrn/rnae174",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S0305004124000276",
       "relation": "references",
       "resource_type": "publication-article"
     }

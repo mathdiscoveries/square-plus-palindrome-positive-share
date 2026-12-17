@@ -47,6 +47,63 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source studying density bounds for palindromic number sets (distinct from the companion paper)."
+  - title: "Every natural number is the sum of forty-nine palindromes"
+    authors:
+      - "W. D. Banks"
+    id: "https://arxiv.org/abs/1508.04721"
+    type: paper
+    location: "Integers 16 (2016), Paper A3; arXiv:1508.04721"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source proving that every natural number is the sum of forty-nine decimal palindromes (distinct from the companion paper)."
+  - title: "Entry A002113: Palindromes in base 10"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A002113"
+    type: other
+    location: "https://oeis.org/A002113"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background reference sequence for base-10 palindromes (distinct from the companion paper)."
+  - title: "Additive Number Theory via Automata Theory"
+    authors:
+      - "A. Rajasekaran"
+      - "J. Shallit"
+      - "T. Smith"
+    id: "https://doi.org/10.1007/s00224-019-09929-9"
+    type: paper
+    location: "Theory Comput. Syst. 64 (2020), no. 3, 542-567"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source establishing automata-theoretic additive palindrome results, including sums of base-2, base-3, and base-4 palindromes (distinct from the companion paper)."
+  - title: "Palindromes: Density and Divisibility"
+    authors:
+      - "H. Schmidt Jr."
+    id: "https://doi.org/10.1080/0025570X.1988.11977395"
+    type: paper
+    location: "Math. Mag. 61 (1988), no. 5, 297-300"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on density and divisibility of palindromes, including divisibility of even-length base-10 palindromes by 11 (verified from Crossref metadata and zbMATH review; full text unread; distinct from the companion paper)."
+  - title: "Infinitude of Palindromic Almost-Prime Numbers"
+    authors:
+      - "A. Tuxanidy"
+      - "D. Panario"
+    id: "https://doi.org/10.1093/imrn/rnae174"
+    type: paper
+    location: "Int. Math. Res. Not. IMRN 2024 (2024), no. 18, 12466-12503; arXiv:2307.16637"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source establishing equidistribution estimates for palindromes in residue classes and infinitude of palindromic almost-primes (distinct from the companion paper)."
+  - title: "Most integers are not a sum of two palindromes"
+    authors:
+      - "D. Zakharov"
+    id: "https://doi.org/10.1017/S0305004124000276"
+    type: paper
+    location: "Math. Proc. Cambridge Philos. Soc. 177 (2024), no. 2, 363-366; arXiv:2402.10808"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source proving that sums of two base-g palindromes have natural density zero (distinct from the companion paper)."
 
 related_formalizations: []
 
@@ -61,14 +118,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Generated and checked by AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud compute"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -76,8 +133,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via SquarePlusPalindromePositiveShare/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Locally checked via SquarePlusPalindromePositiveShare/Verify.lean (zero sorry in Solution.lean and the proof library, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders) and local specification-comparison checks recorded in SquarePlusPalindromePositiveShare/receipt.json. Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 24 formal Lean theorem statements against their informal mathematical statements; the pinned SquarePlusPalindromePositiveShare/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SquarePlusPalindromePositiveShare"
@@ -131,4 +188,4 @@ alignment:
     - name: "theorem2_b_lower_density"
       informal: "**Theorem 2(b) (lower asymptotic density)**: the lower density of `E` is at least `837/281941`."
 
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to J. Cilleruelo, and J. H. Bai and cited authors in sources."
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to J. H. Bai, W. D. Banks, J. Cilleruelo, A. Rajasekaran, H. Schmidt Jr., A. Tuxanidy, D. Zakharov, OEIS Foundation Inc., and coauthors cited in sources."

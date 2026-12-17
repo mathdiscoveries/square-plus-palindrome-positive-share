@@ -1,38 +1,54 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "8e1b89f95c47e0ed7d71254b00616315be75b46d7d834d60a3e2370a86b7915b",
-      "source_lines": 23,
-      "reader_sha256": "a7cec77629be93ac5e19c14bbf0f3edaaa192536b296845452a6cca3e70b694f",
-      "reader_lines": 25,
+      "source_sha256": "2f63b2508e4017b3a09671ca1f72024a01f656e83500759500552002234d1f04",
+      "source_lines": 29,
+      "reader_sha256": "b6f1a2459ecf14812e7f57d4bc948cd784fab03e98a36930611124b1fabd1e59",
+      "reader_lines": 31,
       "summary": "reader checksum note added"
     },
     {
+      "path": "SquarePlusPalindromePositiveShare/fidelity-packet.json",
+      "source_sha256": "a3d3075a781f213d324d97b498a6f29398d10c5d5d73dfce2c756ba57443fbad",
+      "source_lines": 415,
+      "reader_sha256": "6a3761bd1cc845a54359637d3a95a0fa21fc39c3669b28fe6b61dbbe2b8ff829",
+      "reader_lines": 415,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "SquarePlusPalindromePositiveShare/fidelity.json",
-      "source_sha256": "3835510cebdfbf56e7938ff0acb5d206ee86c346cd291711a00e0cfa6afdf7a2",
-      "source_lines": 496,
-      "reader_sha256": "baafa9fd28a702392958747d60b63b31d66b904fe438beaf9c32a95c48086022",
-      "reader_lines": 483,
-      "summary": "6 internal workflow fields removed"
+      "source_sha256": "ed5c7d4a34c0c0eb46b13e84e5d12b2fe4998d76a4f8a2aa30dee91a04b3a01f",
+      "source_lines": 552,
+      "reader_sha256": "2e6566f0b24ea217b0e977a5214ca270caaf72ef53140afa31a54861f2293de3",
+      "reader_lines": 494,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "SquarePlusPalindromePositiveShare/receipt.json",
-      "source_sha256": "de65db172f616389b658a374c676be888202df93fd6cec9bf94001327a7a794a",
-      "source_lines": 2146,
-      "reader_sha256": "1762bbe6eb26af103feb90a57d6c7872913a0e3ca91ab10cba11e3c30366235d",
-      "reader_lines": 2142,
-      "summary": "4 internal workflow fields removed"
+      "source_sha256": "a9390d628f7c221a4e3711461c416acc698ba6de4e4113f3c1d46b0e9f3f8100",
+      "source_lines": 3608,
+      "reader_sha256": "34ecb08ef7a0f62b42c422cdfcd31c7b21f93ec6797c8d70bd134bfc1c74e5f2",
+      "reader_lines": 3527,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
-      "path": "swh-archive.json",
-      "source_sha256": "a9c11e68e207111e2d97410feb1689978c13ac857e95e54cbc428831af351a32",
-      "source_lines": 8,
-      "reader_sha256": "486b03d5e1dd40cf5082fe631de4a849cefa6ef37fb6c9b9efcfc62a6d049bb0",
-      "reader_lines": 8,
-      "summary": "1 internal workflow field removed"
+      "path": "formalization.yaml",
+      "source_sha256": "fed495a8de8a524adf99e283bc2474d939f499b7cbf9f1bf11a836044e7842a6",
+      "source_lines": 191,
+      "reader_sha256": "fa7eb8dd23f3eb45fb12f914c62f93b7b16d29676ce4f936bb234145dc70e3c9",
+      "reader_lines": 191,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "c48171e4c3a26b5b881057f59af8bda1f9400fe9bc236899d475f5bc9d1f735d",
+      "source_lines": 117,
+      "reader_sha256": "5a94c5b220879f73bafeb6ca3d59e6c820a9d662195b0bfe010b3abab8168ba3",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
     }
   ]
 }
