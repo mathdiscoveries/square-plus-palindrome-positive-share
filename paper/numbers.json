@@ -1,0 +1,628 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "first_14_exceptions_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strip_misses_h1_h2_h3_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "max_span_h3_is_315",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_match_D1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_match_D2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_match_D3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_match_D4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_match_D5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_match_D6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma1_4_table_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma1_4_sum_55",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1a_h3_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1b_smooth_zero_range",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma2_1_small_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2a_main_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2a_share_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_even_band_misses_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_odd_band_misses_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2b_even_liminf_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2b_odd_liminf_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2b_finite_floors_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2b_envelope_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2b_global_floor_exact",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "census_er_D1": {
+      "auxiliary": false,
+      "key": "census_er_D1",
+      "note": "Mean representations E[r] in D=1 shell",
+      "ratio": null,
+      "raw": "2.7778",
+      "tex": "2.7778",
+      "word": null
+    },
+    "census_er_D10": {
+      "auxiliary": false,
+      "key": "census_er_D10",
+      "note": "Mean representations E[r] in D=10 shell",
+      "ratio": null,
+      "raw": "1.5571",
+      "tex": "1.5571",
+      "word": null
+    },
+    "census_er_D11": {
+      "auxiliary": false,
+      "key": "census_er_D11",
+      "note": "Mean representations E[r] in D=11 shell",
+      "ratio": null,
+      "raw": "2.5104",
+      "tex": "2.5104",
+      "word": null
+    },
+    "census_er_D12": {
+      "auxiliary": false,
+      "key": "census_er_D12",
+      "note": "Mean representations E[r] in D=12 shell",
+      "ratio": null,
+      "raw": "1.5571",
+      "tex": "1.5571",
+      "word": null
+    },
+    "census_er_D2": {
+      "auxiliary": false,
+      "key": "census_er_D2",
+      "note": "Mean representations E[r] in D=2 shell",
+      "ratio": null,
+      "raw": "1.4778",
+      "tex": "1.4778",
+      "word": null
+    },
+    "census_er_D3": {
+      "auxiliary": false,
+      "key": "census_er_D3",
+      "note": "Mean representations E[r] in D=3 shell",
+      "ratio": null,
+      "raw": "2.5356",
+      "tex": "2.5356",
+      "word": null
+    },
+    "census_er_D4": {
+      "auxiliary": false,
+      "key": "census_er_D4",
+      "note": "Mean representations E[r] in D=4 shell",
+      "ratio": null,
+      "raw": "1.5529",
+      "tex": "1.5529",
+      "word": null
+    },
+    "census_er_D5": {
+      "auxiliary": false,
+      "key": "census_er_D5",
+      "note": "Mean representations E[r] in D=5 shell",
+      "ratio": null,
+      "raw": "2.5129",
+      "tex": "2.5129",
+      "word": null
+    },
+    "census_er_D6": {
+      "auxiliary": false,
+      "key": "census_er_D6",
+      "note": "Mean representations E[r] in D=6 shell",
+      "ratio": null,
+      "raw": "1.5568",
+      "tex": "1.5568",
+      "word": null
+    },
+    "census_er_D7": {
+      "auxiliary": false,
+      "key": "census_er_D7",
+      "note": "Mean representations E[r] in D=7 shell",
+      "ratio": null,
+      "raw": "2.5106",
+      "tex": "2.5106",
+      "word": null
+    },
+    "census_er_D8": {
+      "auxiliary": false,
+      "key": "census_er_D8",
+      "note": "Mean representations E[r] in D=8 shell",
+      "ratio": null,
+      "raw": "1.5571",
+      "tex": "1.5571",
+      "word": null
+    },
+    "census_er_D9": {
+      "auxiliary": false,
+      "key": "census_er_D9",
+      "note": "Mean representations E[r] in D=9 shell",
+      "ratio": null,
+      "raw": "2.5104",
+      "tex": "2.5104",
+      "word": null
+    },
+    "census_miss_D1": {
+      "auxiliary": false,
+      "key": "census_miss_D1",
+      "note": "Exact exception count in D=1 shell",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "census_miss_D10": {
+      "auxiliary": false,
+      "key": "census_miss_D10",
+      "note": "Exact exception count in D=10 shell",
+      "ratio": null,
+      "raw": "2640244326",
+      "tex": "2{,}640{,}244{,}326",
+      "word": null
+    },
+    "census_miss_D11": {
+      "auxiliary": false,
+      "key": "census_miss_D11",
+      "note": "Exact exception count in D=11 shell",
+      "ratio": null,
+      "raw": "12846367248",
+      "tex": "12{,}846{,}367{,}248",
+      "word": null
+    },
+    "census_miss_D12": {
+      "auxiliary": false,
+      "key": "census_miss_D12",
+      "note": "Exact exception count in D=12 shell",
+      "ratio": null,
+      "raw": "266002998384",
+      "tex": "266{,}002{,}998{,}384",
+      "word": null
+    },
+    "census_miss_D2": {
+      "auxiliary": false,
+      "key": "census_miss_D2",
+      "note": "Exact exception count in D=2 shell",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "census_miss_D3": {
+      "auxiliary": false,
+      "key": "census_miss_D3",
+      "note": "Exact exception count in D=3 shell",
+      "ratio": null,
+      "raw": "53",
+      "tex": "53",
+      "word": "fifty-three"
+    },
+    "census_miss_D4": {
+      "auxiliary": false,
+      "key": "census_miss_D4",
+      "note": "Exact exception count in D=4 shell",
+      "ratio": null,
+      "raw": "2401",
+      "tex": "2401",
+      "word": "two thousand four hundred one"
+    },
+    "census_miss_D5": {
+      "auxiliary": false,
+      "key": "census_miss_D5",
+      "note": "Exact exception count in D=5 shell",
+      "ratio": null,
+      "raw": "9195",
+      "tex": "9195",
+      "word": "nine thousand one hundred ninety-five"
+    },
+    "census_miss_D6": {
+      "auxiliary": false,
+      "key": "census_miss_D6",
+      "note": "Exact exception count in D=6 shell",
+      "ratio": null,
+      "raw": "244660",
+      "tex": "244{,}660",
+      "word": "two hundred forty-four thousand six hundred sixty"
+    },
+    "census_miss_D7": {
+      "auxiliary": false,
+      "key": "census_miss_D7",
+      "note": "Exact exception count in D=7 shell",
+      "ratio": null,
+      "raw": "1195155",
+      "tex": "1{,}195{,}155",
+      "word": null
+    },
+    "census_miss_D8": {
+      "auxiliary": false,
+      "key": "census_miss_D8",
+      "note": "Exact exception count in D=8 shell",
+      "ratio": null,
+      "raw": "26401923",
+      "tex": "26{,}401{,}923",
+      "word": null
+    },
+    "census_miss_D9": {
+      "auxiliary": false,
+      "key": "census_miss_D9",
+      "note": "Exact exception count in D=9 shell",
+      "ratio": null,
+      "raw": "125087364",
+      "tex": "125{,}087{,}364",
+      "word": null
+    },
+    "census_share_D1": {
+      "auxiliary": false,
+      "key": "census_share_D1",
+      "note": "Exception share s(1) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.0000",
+      "tex": "0.0000",
+      "word": null
+    },
+    "census_share_D10": {
+      "auxiliary": false,
+      "key": "census_share_D10",
+      "note": "Exception share s(10) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.2934",
+      "tex": "0.2934",
+      "word": null
+    },
+    "census_share_D11": {
+      "auxiliary": false,
+      "key": "census_share_D11",
+      "note": "Exception share s(11) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.1427",
+      "tex": "0.1427",
+      "word": null
+    },
+    "census_share_D12": {
+      "auxiliary": false,
+      "key": "census_share_D12",
+      "note": "Exception share s(12) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.2956",
+      "tex": "0.2956",
+      "word": null
+    },
+    "census_share_D2": {
+      "auxiliary": false,
+      "key": "census_share_D2",
+      "note": "Exception share s(2) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.1333",
+      "tex": "0.1333",
+      "word": null
+    },
+    "census_share_D3": {
+      "auxiliary": false,
+      "key": "census_share_D3",
+      "note": "Exception share s(3) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.0589",
+      "tex": "0.0589",
+      "word": null
+    },
+    "census_share_D4": {
+      "auxiliary": false,
+      "key": "census_share_D4",
+      "note": "Exception share s(4) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.2668",
+      "tex": "0.2668",
+      "word": null
+    },
+    "census_share_D5": {
+      "auxiliary": false,
+      "key": "census_share_D5",
+      "note": "Exception share s(5) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.1022",
+      "tex": "0.1022",
+      "word": null
+    },
+    "census_share_D6": {
+      "auxiliary": false,
+      "key": "census_share_D6",
+      "note": "Exception share s(6) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.2718",
+      "tex": "0.2718",
+      "word": null
+    },
+    "census_share_D7": {
+      "auxiliary": false,
+      "key": "census_share_D7",
+      "note": "Exception share s(7) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.1328",
+      "tex": "0.1328",
+      "word": null
+    },
+    "census_share_D8": {
+      "auxiliary": false,
+      "key": "census_share_D8",
+      "note": "Exception share s(8) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.2934",
+      "tex": "0.2934",
+      "word": null
+    },
+    "census_share_D9": {
+      "auxiliary": false,
+      "key": "census_share_D9",
+      "note": "Exception share s(9) rounded to 4 decimals",
+      "ratio": null,
+      "raw": "0.1390",
+      "tex": "0.1390",
+      "word": null
+    },
+    "lemma2_1_checked_max_prefix": {
+      "auxiliary": false,
+      "key": "lemma2_1_checked_max_prefix",
+      "note": "Max |11 c_r - |Pi|| over fixed-prefix odd palindromes of lengths 3, 5, 7",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "max_span_h3": {
+      "auxiliary": false,
+      "key": "max_span_h3",
+      "note": "Observed maximum root span in upper strip at h=3",
+      "ratio": null,
+      "raw": "315",
+      "tex": "315",
+      "word": "three hundred fifteen"
+    },
+    "strip_miss_h1": {
+      "auxiliary": false,
+      "key": "strip_miss_h1",
+      "note": "Exact upper-strip N-class exceptions at h=1",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "strip_miss_h2": {
+      "auxiliary": false,
+      "key": "strip_miss_h2",
+      "note": "Exact upper-strip N-class exceptions at h=2",
+      "ratio": null,
+      "raw": "1167",
+      "tex": "1167",
+      "word": "one thousand one hundred sixty-seven"
+    },
+    "strip_miss_h3": {
+      "auxiliary": false,
+      "key": "strip_miss_h3",
+      "note": "Exact upper-strip N-class exceptions at h=3",
+      "ratio": null,
+      "raw": "121296",
+      "tex": "121{,}296",
+      "word": "one hundred twenty-one thousand two hundred ninety-six"
+    },
+    "thm1a_h3_dec": {
+      "auxiliary": false,
+      "key": "thm1a_h3_dec",
+      "note": "Outward-safe truncated decimal lower bound for Theorem 7 at h=3",
+      "ratio": null,
+      "raw": "48{,}719.1",
+      "tex": "48{,}719.1",
+      "word": null
+    },
+    "thm1a_h3_num": {
+      "auxiliary": false,
+      "key": "thm1a_h3_num",
+      "note": "Exact numerator of Theorem 7 bound at h=3 (over 11)",
+      "ratio": null,
+      "raw": "535911",
+      "tex": "535{,}911",
+      "word": "five hundred thirty-five thousand nine hundred eleven"
+    },
+    "thm1b_smooth_zero": {
+      "auxiliary": false,
+      "key": "thm1b_smooth_zero",
+      "note": "Positive root of Theorem 9 smooth lower bound",
+      "ratio": null,
+      "raw": "114{,}129{,}944.4",
+      "tex": "114{,}129{,}944.4",
+      "word": null
+    },
+    "thm1c_dec": {
+      "auxiliary": false,
+      "key": "thm1c_dec",
+      "note": "Outward-safe truncated decimal lower bound for 3/5500",
+      "ratio": null,
+      "raw": "0.0005454",
+      "tex": "0.0005454",
+      "word": null
+    },
+    "thm1d_dec": {
+      "auxiliary": false,
+      "key": "thm1d_dec",
+      "note": "Outward-safe truncated decimal lower bound for 2/33",
+      "ratio": null,
+      "raw": "0.060606",
+      "tex": "0.060606",
+      "word": null
+    },
+    "thm2b_density_gain": {
+      "auxiliary": false,
+      "key": "thm2b_density_gain",
+      "note": "Outward-safe truncated improvement factor from 3/5500 to 837/281941",
+      "ratio": null,
+      "raw": "5.44",
+      "tex": "5.44",
+      "word": null
+    },
+    "thm2b_env_even_dec": {
+      "auxiliary": false,
+      "key": "thm2b_env_even_dec",
+      "note": "Outward-safe truncated decimal lower bound for 58068/5411593",
+      "ratio": null,
+      "raw": "0.010730",
+      "tex": "0.010730",
+      "word": null
+    },
+    "thm2b_env_odd_dec": {
+      "auxiliary": false,
+      "key": "thm2b_env_odd_dec",
+      "note": "Outward-safe truncated decimal lower bound for 837/281941",
+      "ratio": null,
+      "raw": "0.0029687",
+      "tex": "0.0029687",
+      "word": null
+    },
+    "thm2b_even_last_band": {
+      "auxiliary": false,
+      "key": "thm2b_even_last_band",
+      "note": "Outward-safe truncated Band 9 ([0.91, 1.00)) Lean even-shell surplus",
+      "ratio": null,
+      "raw": "0.02154",
+      "tex": "0.02154",
+      "word": null
+    },
+    "thm2b_even_raw_dec": {
+      "auxiliary": false,
+      "key": "thm2b_even_raw_dec",
+      "note": "Outward-safe truncated decimal lower bound for Lean L_even = 1132240060/(99*10^8)",
+      "ratio": null,
+      "raw": "0.114367",
+      "tex": "0.114367",
+      "word": null
+    },
+    "thm2b_fin16_dec": {
+      "auxiliary": false,
+      "key": "thm2b_fin16_dec",
+      "note": "Outward-safe truncated Lean finite bound at h=8 (D=16)",
+      "ratio": null,
+      "raw": "0.114155",
+      "tex": "0.114155",
+      "word": null
+    },
+    "thm2b_fin19_dec": {
+      "auxiliary": false,
+      "key": "thm2b_fin19_dec",
+      "note": "Outward-safe truncated Lean finite bound at h=9 (D=19)",
+      "ratio": null,
+      "raw": "0.017857",
+      "tex": "0.017857",
+      "word": null
+    },
+    "thm2b_fin20_dec": {
+      "auxiliary": false,
+      "key": "thm2b_fin20_dec",
+      "note": "Outward-safe truncated Lean finite bound at h=10 (D=20)",
+      "ratio": null,
+      "raw": "0.114365",
+      "tex": "0.114365",
+      "word": null
+    },
+    "thm2b_odd_raw_dec": {
+      "auxiliary": false,
+      "key": "thm2b_odd_raw_dec",
+      "note": "Outward-safe truncated decimal lower bound for Lean L_odd = 176880848/(99*10^8)",
+      "ratio": null,
+      "raw": "0.017866",
+      "tex": "0.017866",
+      "word": null
+    },
+    "thm2b_odd_top_band": {
+      "auxiliary": false,
+      "key": "thm2b_odd_top_band",
+      "note": "Outward-safe truncated Band 0 ([0.10, 0.19)) Lean odd-shell surplus",
+      "ratio": null,
+      "raw": "0.01053",
+      "tex": "0.01053",
+      "word": null
+    }
+  }
+}
