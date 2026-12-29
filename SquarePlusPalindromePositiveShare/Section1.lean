@@ -441,8 +441,8 @@ noncomputable def eligiblePals (h : ℕ) : Finset ℕ :=
     (fun P => 10 * P < B h ∧ IsPal P ∧ 1 ≤ P ∧ Odd (Nat.digits 10 P).length)
     (Classical.decPred _) (Finset.range (B h))
 
-/-- **Lemma 1.2 (count)**: there are exactly `S(h) - 1` eligible positive odd-length
-palindromes strictly below `B(h)/10`. -/
+/-- **Lemma 1.2 (count)**: for every `h ≥ 1`, there are exactly `S(h) - 1` eligible
+positive odd-length palindromes strictly below `B(h)/10`. -/
 theorem lemma1_2_eligible_count (h : ℕ) (hh : 1 ≤ h) :
     (@Finset.filter ℕ
       (fun P => 10 * P < B h ∧ IsPal P ∧ 1 ≤ P ∧ Odd (Nat.digits 10 P).length)
@@ -491,8 +491,9 @@ theorem lemma1_2_eligible_count (h : ℕ) (hh : 1 ≤ h) :
   have hS1 : 1 ≤ S h := S_pos h
   omega
 
-/-- **Lemma 1.3 (root span, square-root-free)**: for `10 * P < s^2`, if `k₁ < k₂` satisfy
-`s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then `60 * k₂ < 19 * s + 60 * k₁`. -/
+/-- **Lemma 1.3 (root span, square-root-free)**: for natural numbers `s, P, k₁, k₂` with
+`10 * P < s^2`, if `k₁ < k₂` satisfy `s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then
+`60 * k₂ < 19 * s + 60 * k₁`. -/
 theorem lemma1_3_root_span (s P k₁ k₂ : ℕ) (hP : 10 * P < s ^ 2)
     (h1 : s ^ 2 ≤ 2 * (k₁ ^ 2 + P)) (h2 : k₂ ^ 2 + P < s ^ 2) (hlt : k₁ < k₂) :
     60 * k₂ < 19 * s + 60 * k₁ := by

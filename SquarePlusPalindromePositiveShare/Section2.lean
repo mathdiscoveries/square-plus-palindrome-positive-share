@@ -1365,8 +1365,10 @@ theorem theorem2_a_tight (h : ℕ) (hh : 4 ≤ h) :
   have hBsq : B h = S h ^ 2 := B_eq_S_sq h
   nlinarith
 
-/-- **Theorem 2(a) (source statement constant)**: exact match to the companion write-up's
-`(9/400) B - [5S + 55(h + 1) + 5 + 5(0.752 h + 0.949) S]` cleared by `400`. -/
+/-- **Theorem 2(a) (source statement constant)**: for `h ≥ 4`,
+`400 * |shellE h| + (1504 * h + 3898) * S + 22000 * h + 24000 ≥ 9 * B` (exact match to
+the companion write-up's `(9/400) B - [5S + 55(h + 1) + 5 + 5(0.752 h + 0.949) S]`
+cleared by `400`). -/
 theorem theorem2_a_source (h : ℕ) (hh : 4 ≤ h) :
     9 * B h ≤ 400 * (shellE h).card + (1504 * h + 3898) * S h +
       22000 * h + 24000 := by

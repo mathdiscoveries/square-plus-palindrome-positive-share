@@ -12,7 +12,7 @@ public import Mathlib.Tactic.NormNum
 # Sanity checks for `SquarePlusPalindromePositiveShare`
 
 Affirmative and negative kernel-checked tests for all 13 definitions in `Challenge.lean`,
-plus exact canonical non-vacuity witnesses for all 17 hypothesis-bearing specification theorems.
+plus exact canonical hypothesis-satisfiability witnesses (and binder-inhabitation checks) for all 17 binder-bearing specification theorems.
 Zero `sorry`, zero `native_decide`.
 
 Generated and checked by AI systems.
@@ -159,7 +159,7 @@ theorem not_mem_fixedPrefixPals_212 : 212 ∉ fixedPrefixPals 1 1 (fun _ => 1) :
   have h0 := hpref ⟨0, by decide⟩
   revert h0; decide
 
-/-! ### Kernel-bound non-vacuity witnesses for all 17 hypothesis-bearing Spec theorems -/
+/-! ### Kernel-bound hypothesis-satisfiability witnesses (and binder-inhabitation checks) for all 17 binder-bearing specification theorems -/
 
 theorem lemma1_1_even_pal_dvd_11_nonvacuous :
     ∃ (P : ℕ) (_ : IsPal P) (_ : Even (Nat.digits 10 P).length), True :=

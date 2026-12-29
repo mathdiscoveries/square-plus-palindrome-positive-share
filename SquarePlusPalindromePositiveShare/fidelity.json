@@ -1,494 +1,414 @@
 {
   "schema_version": 2,
-  "target": "SquarePlusPalindromePositiveShare",
-  "spec_module": "Challenge",
-  "spec_sha256": "d650201de3780afcb2a348fa5b3c9bdc76fb5a7a6ca6240a568b4987fe4af0f8",
-  "sources_sha256": "5dc791efc20888bbb1ffe8abc73c1a7afdc3e6dc8225302df213286321c8e06e",
-  "external_hypotheses": [],
-  "open_problems": [],
-  "footgun_signoffs": [
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.digitShare",
-      "line": 104,
-      "justification": "Division takes place in ℝ after casting both natural operands. The denominator 9·10^(D−1) is at least 9, including D = 0, and the numerator at D = 0 is zero.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "SquarePlusPalindromePositiveShare.digitShare",
-      "line": 104,
-      "justification": "Both occurrences of D−1 are in ℕ. For D ≥ 1 they give the ordinary difference. For D = 0 the exponent is 0 in both places, giving [1,1) and denominator 9. The resulting share is exactly the specified zero.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.lemma1_2_eligible_pal",
-      "line": null,
-      "justification": "The natural remainder n % 11 lies in 0..10 because the divisor is 11. Membership in the five listed nonresidues is exactly the strip hypothesis.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_block",
-      "line": null,
-      "justification": "For P in the finite block, P % 11 and r are natural. For 0 ≤ r < 11, equality to r selects precisely its congruence class. Both counts enter the signed deviation as integers.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
-      "line": null,
-      "justification": "The natural remainder P % 11 is compared with a natural r < 11 for every fixed-prefix block. Modulus 11 is positive. The subtraction inside the absolute value is over ℤ.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
-      "line": 214,
-      "justification": "The power uses natural (j+1)−t. The hypotheses 1 ≤ t ≤ j give j+1 ≥ t+1, so the exponent is the ordinary difference and is at least 1.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_one_digit",
-      "line": null,
-      "justification": "Both filters compare the natural remainder P % 11 to r < 11. The positive modulus distinguishes all represented digits in each interval, and allows classes of size zero. The two deviations use ℤ.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.oddLeadPals",
-      "line": null,
-      "justification": "The natural remainder P % 10 is the decimal units digit because 10 is positive. The length interval excludes zero and palindromicity makes the units digit equal the leading digit.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.rootClassesMod11",
-      "line": null,
-      "justification": "For natural a,r, (a²+r) % 11 is the canonical residue in 0..10. The finite range supplies each natural representative a exactly once.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem1_b_real",
-      "line": 174,
-      "justification": "Both coefficients 3/5500 and 641/110 are ℝ divisions with strictly positive literal denominators. Multiplication by X and √X and the subtraction are also in ℝ.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem1_b_real",
-      "line": 174,
-      "justification": "Real.sqrt is applied to a real X ≥ 100, inside its ordinary domain. Nat.floor on the same nonnegative X gives the inclusive integer cutoff, and the count is cast back to ℝ.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem1_c",
-      "line": 179,
-      "justification": "The real constant 3/5500 has positive denominator. The other real division uses cast natural X. It gives 0/0 = 0 only at X = 0 since Ecount 0 = 0. Every X ≥ 1 has positive denominator, and this tail determines the liminf.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem1_d",
-      "line": 185,
-      "justification": "The constant 2/33 is divided in ℝ with denominator 33 > 0. The even-shell liminf is real, including the harmless initial share at D = 0.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_a_liminf",
-      "line": 237,
-      "justification": "The constant 1/40 is divided in ℝ with denominator 40 > 0. It is exactly the shell-normalized fraction (9/400)/(9/10).",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_even_liminf",
-      "line": 263,
-      "justification": "11435/100000 is a real quotient with denominator 100000 > 0. It is compared with the real even-shell liminf.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_16",
-      "line": 245,
-      "justification": "11275/100000 is real division by a positive literal, retaining the full fraction at every h ≥ 8.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_20",
-      "line": 251,
-      "justification": "11434/100000 is real division by a positive literal, retaining the full fraction at every h ≥ 10.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_odd_19",
-      "line": 257,
-      "justification": "1781/100000 is real division by a positive literal, retaining the full fraction at every odd digit count 2h+1 with h ≥ 9.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_lower_density",
-      "line": 287,
-      "justification": "837/281941 uses ℝ and a positive denominator. The cumulative real ratio has a positive denominator for every natural X ≥ 1. Its sole totalized value 0/0 = 0 at X = 0 leaves the liminf unchanged.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_odd_liminf",
-      "line": 269,
-      "justification": "1786/100000 is a real quotient with denominator 100000 > 0. It is compared with the real odd-shell liminf.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
-      "line": 280,
-      "justification": "Both envelope quotients are in ℝ. Shares lie in [0,1] by interval cardinality, so the hypotheses force 0 < e,o ≤ 1. Both denominators 11(10−9o) and 11(10−9e) are at least 11. The cumulative real quotient at natural X = 0 is 0/0 = 0, outside every tail starting at X ≥ 1.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
-      "line": 280,
-      "justification": "Source-only flag. The elaborated parameters e,o are real and both differences 10−9o and 10−9e are in ℝ. Each is ≥ 1 by the share bounds. Neither expression uses natural subtraction.",
-      "disposition": "benign"
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "SquarePlusPalindromePositiveShare.upperStripE",
-      "line": null,
-      "justification": "The natural remainder n % 11 has positive divisor and lies in 0..10. Filtering by membership in the five nonresidues keeps the exact residue restriction from the ledger.",
-      "disposition": "benign"
-    }
-  ],
-  "definitions_audited": [
-    {
-      "name": "SquarePlusPalindromePositiveShare.B",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.Ecount",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.InE",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.InR",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.IsPal",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.S",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.digitShare",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.fixedPrefixPals",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.nonSqMod11",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.oddLeadPals",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.rootClassesMod11",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.shellE",
-      "fidelity": "exact"
-    },
-    {
-      "name": "SquarePlusPalindromePositiveShare.upperStripE",
-      "fidelity": "exact"
-    }
-  ],
+  "discipline": "pure-math",
+  "sources_sha256": "34c6d05bd06550dcc0a3c9f251a4cd671df308f5232efaa6240ce23b7e935fd6",
+  "scope": {
+    "axiom_reports": 864,
+    "compared_theorems": 24,
+    "supporting": 840,
+    "note": "SquarePlusPalindromePositiveShare/Verify.lean runs #print axioms on 864 declarations: the 24 library theorems that prove the statements compared in Challenge.lean and 840 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
       "claim_id": "C01",
+      "is_main": false,
       "informal_statement": "Lemma 1.1: for every natural number $P$, if $P$ is a base-10 palindrome (`IsPal P`) and `(Nat.digits 10 P).length` is even, then $11 \\mid P$.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma1_1_even_pal_dvd_11",
+      "lean_statement_sha256": "44c7bba99a4fa3d04e777c06b67b55db768563245c3869d09f1099101a996c7a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "44c7bba99a4fa3d04e777c06b67b55db768563245c3869d09f1099101a996c7a",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_1_even_pal_dvd_11_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_1_even_pal_dvd_11_nonvacuous",
+      "justification": "IsPal tests the unpadded decimal list. Nat.eleven_dvd_of_palindrome gives divisibility from even length for every natural P, including zero with its empty list."
     },
     {
       "claim_id": "C02",
+      "is_main": false,
       "informal_statement": "Lemma 1.2 (structure): for all natural numbers $h, n, k, P$ with $1 \\le h$, $B(h) \\le 2n$, $n < B(h)$, $n \\bmod 11 \\in \\mathrm{nonSqMod11}$, `IsPal P`, and $k^2 + P = n$, we have `Odd (Nat.digits 10 P).length`, $1 \\le P$, $10 P < B(h)$, $B(h) \\le 2(k^2 + P)$, and $k^2 + P < B(h)$.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma1_2_eligible_pal",
+      "lean_statement_sha256": "e73251fa81cd96235ff58bcf0ff7af3e9dfcadac1edafeb86a5937acab546a4c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "e73251fa81cd96235ff58bcf0ff7af3e9dfcadac1edafeb86a5937acab546a4c",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_2_eligible_pal_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_2_eligible_pal_nonvacuous",
+      "justification": "The strip, residue, palindrome and sum hypotheses are exactly those stated. eligible_pal_of_lt_B derives odd length, positivity and the strict cutoff. Substituting the sum recovers both strip inequalities."
     },
     {
       "claim_id": "C03",
+      "is_main": false,
       "informal_statement": "Lemma 1.2 (count): for every natural number $h \\ge 1$, the number of natural numbers $P < B(h)$ with $10 P < B(h)$, `IsPal P`, $1 \\le P$, and `Odd (Nat.digits 10 P).length` satisfies `card + 1 = S h` (so there are exactly $S(h) - 1 = 10^h - 1$ eligible positive odd-length palindromes strictly below $B(h)/10$).",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma1_2_eligible_count",
+      "lean_statement_sha256": "19e897e48c9655c11f0cabaa266b77aa09038e6f564a54b63a07b2d13734b02d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "19e897e48c9655c11f0cabaa266b77aa09038e6f564a54b63a07b2d13734b02d",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_2_eligible_count_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_2_eligible_count_nonvacuous",
+      "justification": "The filter on P < B keeps precisely the positive odd-length palindromes with 10P < B. A bijection with [1,S) gives card + 1 = S for h ≥ 1. Eligibility here is a candidate test."
     },
     {
       "claim_id": "C04",
-      "informal_statement": "**Lemma 1.3 (root span, square-root-free)**: for `10 * P < s^2`, if `k₁ < k₂` satisfy `s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then `60 * k₂ < 19 * s + 60 * k₁`.",
+      "is_main": false,
+      "informal_statement": "**Lemma 1.3 (root span, square-root-free)**: for natural numbers `s, P, k₁, k₂` with `10 * P < s^2`, if `k₁ < k₂` satisfy `s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then `60 * k₂ < 19 * s + 60 * k₁`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma1_3_root_span",
+      "lean_statement_sha256": "55e32077137745dba54bc30ee10c28e41e2d87a86e671d3f1a43f03dfddbc441",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "55e32077137745dba54bc30ee10c28e41e2d87a86e671d3f1a43f03dfddbc441",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_3_root_span_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_3_root_span_nonvacuous",
+      "justification": "All four variables range over naturals. The strict cutoff, closed lower endpoint, open upper endpoint and root ordering yield the stated strict inequality. The ordering makes the difference form equivalent."
     },
     {
       "claim_id": "C05",
+      "is_main": false,
       "informal_statement": "Lemma 1.4 (table): mapping `rootClassesMod11` over `[0, 1, ..., 10]` equals `[0, 6, 5, 6, 6, 6, 5, 5, 5, 6, 5]`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma1_4_root_classes_table",
+      "lean_statement_sha256": "eac993cb657cc5bd42abab6794072550d59b1b45316ed010bf59d689ced02370",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "eac993cb657cc5bd42abab6794072550d59b1b45316ed010bf59d689ced02370",
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "List.range 11 supplies the shifts in order. Counting the roots a = 0,…,10 separately gives exactly [0,6,5,6,6,6,5,5,5,6,5]."
     },
     {
       "claim_id": "C06",
+      "is_main": false,
       "informal_statement": "Lemma 1.4 (bound): for every natural number $r$, `rootClassesMod11 r ≤ 6`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma1_4_root_classes_le",
+      "lean_statement_sha256": "1a7fdf6c758a48f097189d67c609a6d1800ea934704dd38ebdbd071735a7f9b6",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "1a7fdf6c758a48f097189d67c609a6d1800ea934704dd38ebdbd071735a7f9b6",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma1_4_root_classes_le_nonvacuous"
+      "witness_coverage": "inapplicable",
+      "justification": "rootClassesMod11_mod reduces any natural r modulo 11. The finite bound is six, so the result covers shifts beyond the displayed table."
     },
     {
       "claim_id": "C07",
+      "is_main": true,
       "informal_statement": "**Theorem 1(a)**: for every `h ≥ 1`, the upper strip `[B/2, B)` contains at least `(3/55) B - (641/110) S + 1` elements of `E` with residue modulo 11 in `N`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem1_a",
+      "lean_statement_sha256": "fc0f509dcba8608e680e7f013d8305b5b0740d9e8a359c647fb4232474cb63e5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "fc0f509dcba8608e680e7f013d8305b5b0740d9e8a359c647fb4232474cb63e5",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem1_a_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem1_a_nonvacuous",
+      "justification": "upperStripE enforces both the half-open strip and the specified residues. Multiplication by 110 gives 6B + 110 ≤ 110|upperStripE| + 641S, retaining the unit term even at h = 1."
     },
     {
       "claim_id": "C08",
+      "is_main": true,
       "informal_statement": "**Theorem 1(b) (`ℕ` step form)**: for `h ≥ 1` and `100^h ≤ X`, `110 * |E ∩ [1, X]| + 641 * 10^h ≥ 6 * 100^h + 110`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem1_b_nat",
+      "lean_statement_sha256": "9e0b0e494bebbcc79d78aa3bc1fd534eb30f42496220b460a7ec0cf9992edd62",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "9e0b0e494bebbcc79d78aa3bc1fd534eb30f42496220b460a7ec0cf9992edd62",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem1_b_nat_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem1_b_nat_nonvacuous",
+      "justification": "For h ≥ 1 and B ≤ X every strip exception lies in the inclusive interval [1,X]. The bound keeps the same constants for arbitrary natural X above or at that cutoff."
     },
     {
       "claim_id": "C09",
+      "is_main": true,
       "informal_statement": "**Theorem 1(b) (`ℝ` smooth form)**: for every real `X ≥ 100`, `|E ∩ [1, ⌊X⌋]| ≥ (3/5500) X - (641/110) √X + 1`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem1_b_real",
+      "lean_statement_sha256": "ab5c5bd7910b7301a3dd55190fea0e6a1ef53253475fbac897e791b40dc236c5",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "ab5c5bd7910b7301a3dd55190fea0e6a1ef53253475fbac897e791b40dc236c5",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem1_b_real_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem1_b_real_nonvacuous",
+      "justification": "X ranges over all reals from 100. Only the argument of Ecount is floored. The proof uses B ≤ ⌊X⌋, X < 100B and S ≤ √X to obtain the stated real coefficients and constant term."
     },
     {
       "claim_id": "C10",
+      "is_main": true,
       "informal_statement": "Theorem 1(c): the lower asymptotic density of $E$ is at least $3/5500$, stated as `3 / 5500 ≤ Filter.liminf (fun X : ℕ => (Ecount X : ℝ) / (X : ℝ)) Filter.atTop`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem1_c",
+      "lean_statement_sha256": "bf5bb51091e50e70a5e9dba2f25d93d1d8fc95cdc3df9c403557b23cd148c590",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "bf5bb51091e50e70a5e9dba2f25d93d1d8fc95cdc3df9c403557b23cd148c590",
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "The smooth estimate at natural X gives the eventual lower bounds after division by X. The error of order 1/√X vanishes, giving the real liminf at least 3/5500 along all naturals."
     },
     {
       "claim_id": "C11",
+      "is_main": true,
       "informal_statement": "Theorem 1(d): the $\\liminf$, over even digit counts $D = 2h$, of the share of $D$-digit integers in $E$ is at least $2/33$, stated as `2 / 33 ≤ Filter.liminf (fun h : ℕ => digitShare (2 * h)) Filter.atTop`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem1_d",
+      "lean_statement_sha256": "28d4ff6286d9448637a1dd96991fe9d967e2445b95c6900593525c4a3126d41d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "28d4ff6286d9448637a1dd96991fe9d967e2445b95c6900593525c4a3126d41d",
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "The upper strip is contained in the full even shell. Normalizing by 9B/10 and letting the lower-order error vanish gives (3/55)/(9/10) = 2/33 for the even subsequence."
     },
     {
       "claim_id": "C12",
+      "is_main": false,
       "informal_statement": "Lemma 2.1 (block form): for every natural number $j \\ge 1$ and nonempty $A \\subseteq \\{1, \\dots, 9\\}$, `(oddLeadPals j A).card = A.card * 10 ^ j` and for every $r < 11$, `|11 * ((oddLeadPals j A).filter (fun P => P % 11 = r)).card - (oddLeadPals j A).card| ≤ 11` in $\\mathbb{Z}$ (each residue class modulo $11$ deviates from its mean $|\\Pi|/11$ by at most $1$).",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma2_1_block",
+      "lean_statement_sha256": "975846d3ec724774136a772efab0d9a6833fd981f4e3538c90b240d12548cbd3",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "975846d3ec724774136a772efab0d9a6833fd981f4e3538c90b240d12548cbd3",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma2_1_block_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma2_1_block_nonvacuous",
+      "justification": "For every j ≥ 1 and nonempty subset of digits 1 through 9, each choice of leading digit leaves j free digits. The result gives both the exact size and signed absolute discrepancy at most 11 for every r < 11."
     },
     {
       "claim_id": "C13",
+      "is_main": false,
       "informal_statement": "Lemma 2.1 (one-digit form): for every natural number $r < 11$, both `{0, ..., 9}` and `{1, ..., 9}` have residue-class deviations modulo $11$ at most $1$, stated in $\\mathbb{Z}$ as `|11 * #{P ∈ range 10 : P % 11 = r} - 10| ≤ 11` and `|11 * #{P ∈ Icc 1 9 : P % 11 = r} - 9| ≤ 11`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma2_1_one_digit",
+      "lean_statement_sha256": "06f12f831789c7c741a617b1667dada913c0ad56416a5b0260eb0a7fb9b440df",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "06f12f831789c7c741a617b1667dada913c0ad56416a5b0260eb0a7fb9b440df",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma2_1_one_digit_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma2_1_one_digit_nonvacuous",
+      "justification": "Both residue counts are tested at each r from 0 through 10. The integer differences use the respective sizes 10 and 9. Including zero in the first set is consistent with its empty digit list."
     },
     {
       "claim_id": "C14",
+      "is_main": false,
       "informal_statement": "Lemma 2.1 (fixed-prefix form): for all natural numbers $j, t$ with $1 \\le t \\le j$ and any digit prefix `pref : Fin t → ℕ` with $1 \\le \\mathrm{pref}(0) \\le 9$ (for `0 < t`) and $\\mathrm{pref}(i) \\le 9$ for all $i : \\mathrm{Fin}\\,t$, `(fixedPrefixPals j t pref).card = 10 ^ (j + 1 - t)` and for every $r < 11$, `|11 * ((fixedPrefixPals j t pref).filter (fun P => P % 11 = r)).card - (fixedPrefixPals j t pref).card| ≤ 10` in $\\mathbb{Z}$ (deviation from the mean $10^{j+1-t}/11$ is at most $10/11$).",
       "lean_theorem": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
+      "lean_statement_sha256": "37888c0e6d93fde872537b4df61f512f2778bd44f206107115e29781c64e6a39",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "37888c0e6d93fde872537b4df61f512f2778bd44f206107115e29781c64e6a39",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma2_1_fixed_prefix_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.lemma2_1_fixed_prefix_nonvacuous",
+      "justification": "The hypotheses permit zeros after the leading digit and require 1 ≤ t ≤ j. The indexed digits run inward from the units position, hence also inward from the leading position by symmetry. The count is 10^(j+1−t) and the integer discrepancy bound is 10."
     },
     {
       "claim_id": "C15",
+      "is_main": true,
       "informal_statement": "Theorem 2(a) (tight proof constant): for every natural number $h \\ge 4$, keeping $M_1 = S(h)/2 - 1$ exact in the pair bound $(a S/11 + 1)(5 M_1 + 55h) + (z S/11 + 1)(5 M_2 + 55)$ ($a = 0.752$, $z = 0.949$) and subtracting from $9 B/22 - 5$ yields `99 * B h ≤ 4400 * (shellE h).card + (16544 * h + 41374) * S h + 242000 * h + 242000`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_a_tight",
+      "lean_statement_sha256": "f808a2085344bb03978103c7fea795c52bf7981b77274af09e23a353d3aa7e69",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "auxiliary",
-      "lean_statement_sha256": "f808a2085344bb03978103c7fea795c52bf7981b77274af09e23a353d3aa7e69",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_a_tight_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_a_tight_nonvacuous",
+      "justification": "For h ≥ 4, hbin1_card and hbin2_card give 2M₁ + 2 = S and 2M₂ = S. hpairs1_le and hpairs2_le use factors (752S + 11000)/11000 and (949S + 11000)/11000. Combining with 9B/22 − 5 gives exactly the stated coefficients after scaling by 4400."
     },
     {
       "claim_id": "C16",
+      "is_main": true,
       "informal_statement": "Theorem 2(a) (source statement constant): for every natural number $h \\ge 4$, the $2h$-digit shell $[B(h)/10, B(h))$ contains at least $(9/400) B(h) - [5 S(h) + 55(h + 1) + 5 + 5(0.752 h + 0.949) S(h)]$ elements of $E$, cleared by $400$ over $\\mathbb{N}$ as `9 * B h ≤ 400 * (shellE h).card + (1504 * h + 3898) * S h + 22000 * h + 24000`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_a_source",
+      "lean_statement_sha256": "d68d480171539d8269be4b97261dd7938cdf2185c9450320f496947b66b5d992",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "d68d480171539d8269be4b97261dd7938cdf2185c9450320f496947b66b5d992",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_a_source_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_a_source_nonvacuous",
+      "justification": "The full shell has no residue filter. Clearing the source expression by 400 gives (1504h + 3898)S + 22000h + 24000 on the right alongside 400 times its exception count. The proof relaxes the tight bound at the same h ≥ 4."
     },
     {
       "claim_id": "C17",
+      "is_main": true,
       "informal_statement": "Theorem 2(a) ($\\liminf$ corollary): the $\\liminf$, over even digit counts $D = 2h$, of the share of $D$-digit integers in $E$ is at least $(9/400)/(9/10) = 1/40$, stated as `1 / 40 ≤ Filter.liminf (fun h : ℕ => digitShare (2 * h)) Filter.atTop`. (Proved independently via Lemma 2.1 on the full shell; Theorem 1(d) already gives the larger bound $2/33$.)",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_a_liminf",
+      "lean_statement_sha256": "978cf912af5b60b8fb592a79343f63dd359d27bb2edfa0d0031a8277e952b9e7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "978cf912af5b60b8fb592a79343f63dd359d27bb2edfa0d0031a8277e952b9e7",
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "theorem2_a_liminf uses theorem2_a_source and the full-shell count from Lemma 2.1 independently of theorem1_d. Dividing the leading term by 9B/10 gives 1/40 and the normalized errors tend to zero."
     },
     {
       "claim_id": "C18",
+      "is_main": true,
       "informal_statement": "Theorem 2(b) (finite even floor from $D = 16$): for every natural number $h \\ge 8$ (every even digit count $D = 2h \\ge 16$), `11275 / 100000 ≤ digitShare (2 * h)`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_16",
+      "lean_statement_sha256": "9930569892b4148079669c2e1c149dd756058f624ad9817619527b127d55fdc7",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "9930569892b4148079669c2e1c149dd756058f624ad9817619527b127d55fdc7",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_finite_even_16_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_finite_even_16_nonvacuous",
+      "justification": "shell_partition_even and ratio_h_le_pow give the real share bound 11275/100000 uniformly for h ≥ 8. This includes D = 16 and every larger even length."
     },
     {
       "claim_id": "C19",
+      "is_main": true,
       "informal_statement": "Theorem 2(b) (finite even floor from $D = 20$): for every natural number $h \\ge 10$ (every even digit count $D = 2h \\ge 20$), `11434 / 100000 ≤ digitShare (2 * h)`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_20",
+      "lean_statement_sha256": "b5212c1b1aab58698b1bfa0bce6c932cce41724a8a326217f4402dd98b8bf1df",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "b5212c1b1aab58698b1bfa0bce6c932cce41724a8a326217f4402dd98b8bf1df",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_finite_even_20_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_finite_even_20_nonvacuous",
+      "justification": "The improved bound is 11434/100000 for every h ≥ 10. The proof controls the even partition error starting at D = 20, including that endpoint."
     },
     {
       "claim_id": "C20",
+      "is_main": true,
       "informal_statement": "Theorem 2(b) (finite odd floor from $D = 19$): for every natural number $h \\ge 9$ (every odd digit count $D = 2h + 1 \\ge 19$), `1781 / 100000 ≤ digitShare (2 * h + 1)`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_b_finite_odd_19",
+      "lean_statement_sha256": "376f8fd1dc2635e081ab3ba07dd897ff5dcd6b5bf0625aa6ffb13a2c56c3bb30",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "376f8fd1dc2635e081ab3ba07dd897ff5dcd6b5bf0625aa6ffb13a2c56c3bb30",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_finite_odd_19_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_finite_odd_19_nonvacuous",
+      "justification": "The index is 2h + 1 and the shell size is 9·10^(2h). The odd partition estimate yields 1781/100000 for every h ≥ 9, starting at D = 19."
     },
     {
       "claim_id": "C21",
+      "is_main": true,
       "informal_statement": "Theorem 2(b) (even-shell $\\liminf$): `11435 / 100000 ≤ Filter.liminf (fun h : ℕ => digitShare (2 * h)) Filter.atTop`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_b_even_liminf",
+      "lean_statement_sha256": "984e0f9803038a86f70410daffb2bf320b994bda83fb49bc5628ee546570d9fb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "984e0f9803038a86f70410daffb2bf320b994bda83fb49bc5628ee546570d9fb",
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "The error in shell_partition_even tends to zero, and 1132240060/(99·10^8) exceeds 11435/100000. The theorem takes the real liminf of digitShare (2h) over natural h."
     },
     {
       "claim_id": "C22",
+      "is_main": true,
       "informal_statement": "Theorem 2(b) (odd-shell $\\liminf$): `1786 / 100000 ≤ Filter.liminf (fun h : ℕ => digitShare (2 * h + 1)) Filter.atTop`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_b_odd_liminf",
+      "lean_statement_sha256": "11f1c977e6c044fee2329b6d37fa05e70f286876da1e69f2d783c36e91d9c9d2",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "11f1c977e6c044fee2329b6d37fa05e70f286876da1e69f2d783c36e91d9c9d2",
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "The odd partition estimate has vanishing error and leading constant 176880848/(99·10^8) above 1786/100000. The liminf runs over the odd lengths 2h + 1."
     },
     {
       "claim_id": "C23",
+      "is_main": true,
       "informal_statement": "Theorem 2(b) (shell-floors-to-lower-density envelope): for all real numbers $e > 0$ and $o > 0$, if `e ≤ Filter.liminf (fun h : ℕ => digitShare (2 * h)) Filter.atTop` and `o ≤ Filter.liminf (fun h : ℕ => digitShare (2 * h + 1)) Filter.atTop`, then `min ((10 * e + o) / (11 * (10 - 9 * o))) ((10 * o + e) / (11 * (10 - 9 * e))) ≤ Filter.liminf (fun X : ℕ => (Ecount X : ℝ) / (X : ℝ)) Filter.atTop`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
+      "lean_statement_sha256": "2e67bd83da1031c50178178350edf0583781dd5cd9cb5c14d0da78006fe72b07",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "2e67bd83da1031c50178178350edf0583781dd5cd9cb5c14d0da78006fe72b07",
-      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_shell_floors_to_density_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SquarePlusPalindromePositiveShare.Sanity.theorem2_b_shell_floors_to_density_nonvacuous",
+      "justification": "Arbitrary positive reals e and o need only the two weak liminf bounds. The proof derives e,o ≤ 1 and handles partial shells for every large X. The minimum pairs 10e + o with 11(10 − 9o) and 10o + e with 11(10 − 9e)."
     },
     {
       "claim_id": "C24",
+      "is_main": true,
       "informal_statement": "Theorem 2(b) (lower asymptotic density): the lower asymptotic density of $E$ is at least $837/281941$ (about $0.0029687$), stated as `837 / 281941 ≤ Filter.liminf (fun X : ℕ => (Ecount X : ℝ) / (X : ℝ)) Filter.atTop`.",
       "lean_theorem": "SquarePlusPalindromePositiveShare.theorem2_b_lower_density",
+      "lean_statement_sha256": "c1e6fba7b2a4ab2d4191689f5fd97db33b606de262632a84ab4757065ccb1a03",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "lean_statement_sha256": "c1e6fba7b2a4ab2d4191689f5fd97db33b606de262632a84ab4757065ccb1a03",
-      "nonvacuous_witness": null
+      "witness_coverage": "inapplicable",
+      "justification": "Using the proved even and odd floors in the envelope gives 58068/5411593 and 837/281941. The smaller fraction bounds the liminf of the inclusive exception count divided by X along all natural X. No shell convergence is assumed."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.digitShare",
+      "kind": "division_operator",
+      "justification": "Both counts are cast to reals before division. The denominator 9·10^(D−1) is positive for every natural D, including D = 0."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.digitShare",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural D−1 is the usual predecessor for D ≥ 1. At D = 0 it is zero in both places, so [1,1) gives share 0/9 = 0."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma1_2_eligible_pal",
+      "kind": "modulo_operator",
+      "justification": "The natural remainder of n modulo 11 selects precisely the five required nonresidues. The modulus is positive."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_block",
+      "kind": "modulo_operator",
+      "justification": "The filter compares P % 11 with each canonical r < 11. The count is cast to an integer before taking the signed difference."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
+      "kind": "modulo_operator",
+      "justification": "After fixing the indexed digits, the residue filter still ranges over all r < 11. Modulo 11 is defined with positive modulus and the discrepancy is in ℤ."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_fixed_prefix",
+      "kind": "nat_truncating_sub",
+      "justification": "The premise t ≤ j gives j + 1 − t ≥ 1. Natural subtraction therefore yields the intended number of free digits."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.lemma2_1_one_digit",
+      "kind": "modulo_operator",
+      "justification": "Reduction modulo 11 covers both finite sets and every r < 11, including 10 where both counts vanish. The absolute differences are signed integer calculations."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.oddLeadPals",
+      "kind": "modulo_operator",
+      "justification": "The remainder modulo 10 is the units digit. Palindromicity in the positive length interval identifies it with the leading digit."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.rootClassesMod11",
+      "kind": "modulo_operator",
+      "justification": "The entire sum a² + r is reduced modulo 11. Each a in range 11 contributes once if the residue qualifies, even when r ≥ 11."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_b_real",
+      "kind": "division_operator",
+      "justification": "The fractions 3/5500 and 641/110 have positive denominators and real types. Both retain their fractional values."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_b_real",
+      "kind": "junk_value_api",
+      "justification": "X ≥ 100 puts Real.sqrt X in the nonnegative domain of the usual square root. The natural floor used in Ecount also agrees with the ordinary floor there."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_c",
+      "kind": "division_operator",
+      "justification": "Both 3/5500 and the count ratio are real. At X = 0 Lean assigns 0/0 = 0, and every sufficiently large index has X > 0."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem1_d",
+      "kind": "division_operator",
+      "justification": "The even subsequence is real-valued and 2/33 is a real fraction with positive denominator. The initial zero share cannot affect its liminf."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_a_liminf",
+      "kind": "division_operator",
+      "justification": "The real constant 1/40 has positive denominator. The shell normalization uses the positive denominator of digitShare."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_even_liminf",
+      "kind": "division_operator",
+      "justification": "The comparison is in ℝ with positive denominator 100000. The numerator 11435 is the asymptotic even floor."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_16",
+      "kind": "division_operator",
+      "justification": "The lower bound 11275/100000 uses real division. For h ≥ 8 the even shell has positive size 9·10^(2h−1)."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_even_20",
+      "kind": "division_operator",
+      "justification": "The fraction 11434/100000 is real with positive denominator. The even shell size is positive throughout h ≥ 10."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_finite_odd_19",
+      "kind": "division_operator",
+      "justification": "The fraction 1781/100000 is real. The odd shell denominator 9·10^(2h) is positive for all h ≥ 9."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_lower_density",
+      "kind": "division_operator",
+      "justification": "The constant 837/281941 is real and positive. The cumulative ratio uses real division for X > 0 and Lean's value 0 at X = 0 leaves the liminf unchanged."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_odd_liminf",
+      "kind": "division_operator",
+      "justification": "The odd liminf bound 1786/100000 is real with positive denominator and digitShare uses a positive shell size."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
+      "kind": "division_operator",
+      "justification": "digitShare_le_one and the liminf premises imply e,o ≤ 1, so both real branch denominators are at least 11. The cumulative denominator X is eventually positive and its initial zero is immaterial."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density",
+      "kind": "nat_truncating_sub",
+      "justification": "The static flag concerns 10 − 9o and 10 − 9e. Both expressions have type ℝ because e and o are real, and both are at least one by he1 and ho1. Neither subtraction truncates."
+    },
+    {
+      "declaration": "SquarePlusPalindromePositiveShare.upperStripE",
+      "kind": "modulo_operator",
+      "justification": "The natural remainder n % 11 tests exactly membership in {2,6,7,8,10} inside the half-open upper strip. The modulus is a fixed positive integer."
     }
   ],
   "verdict": "PASS",
-  "blocking_reds": 0
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

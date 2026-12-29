@@ -14,14 +14,16 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 /-!
 # Statements for `SquarePlusPalindromePositiveShare`: A positive share of the integers is not a square plus a palindrome
 
-Statement-first pure-kernel specification covering Sections 0–3 of the companion
-write-up on the exception set `E` of positive integers not expressible as a square
-plus a base-10 palindrome:
+Statement-first specification for the definitions and bounds in §§2–4 of the
+current paper on the exception set `E` of positive integers not expressible as a
+square plus a base-10 palindrome. The lemma and theorem identifiers below use
+companion numbering:
 
 * Lemma 1.1 (`lemma1_1_even_pal_dvd_11`): every even-length base-10 palindrome is
   divisible by 11 (wraps Mathlib `Nat.eleven_dvd_of_palindrome`).
-  Note: `(Nat.digits 10 0) = []` has length `0` (even) in Lean, whereas the prose
-  assigns `0` length `1`; both agree `IsPal 0`, `11 ∣ 0`, and `1 ≤ P` in Lemma 1.2.
+  Both §2 and Lean give zero the empty digit list of length `0`. Zero is a
+  palindrome divisible by `11`. Eligibility in Lemma 1.2 requires a positive
+  palindrome (`1 ≤ P`).
 * Lemma 1.2 (`lemma1_2_eligible_pal`, `lemma1_2_eligible_count`): eligible palindromes
   in the upper strip have odd length, `1 ≤ P < B/10`, and number exactly `S - 1`.
 * Lemma 1.3 (`lemma1_3_root_span`): square-root-free root span `60 * k₂ < 19 * s + 60 * k₁`.
@@ -131,8 +133,8 @@ theorem lemma1_2_eligible_pal (h n k P : ℕ) (hh : 1 ≤ h)
       B h ≤ 2 * (k ^ 2 + P) ∧ k ^ 2 + P < B h := by
   sorry
 
-/-- **Lemma 1.2 (count)**: there are exactly `S(h) - 1` eligible positive odd-length
-palindromes strictly below `B(h)/10`. -/
+/-- **Lemma 1.2 (count)**: for every `h ≥ 1`, there are exactly `S(h) - 1` eligible
+positive odd-length palindromes strictly below `B(h)/10`. -/
 theorem lemma1_2_eligible_count (h : ℕ) (hh : 1 ≤ h) :
     (@Finset.filter ℕ
       (fun P => 10 * P < B h ∧ IsPal P ∧ 1 ≤ P ∧ Odd (Nat.digits 10 P).length)
@@ -140,8 +142,9 @@ theorem lemma1_2_eligible_count (h : ℕ) (hh : 1 ≤ h) :
       S h := by
   sorry
 
-/-- **Lemma 1.3 (root span, square-root-free)**: for `10 * P < s^2`, if `k₁ < k₂` satisfy
-`s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then `60 * k₂ < 19 * s + 60 * k₁`. -/
+/-- **Lemma 1.3 (root span, square-root-free)**: for natural numbers `s, P, k₁, k₂` with
+`10 * P < s^2`, if `k₁ < k₂` satisfy `s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then
+`60 * k₂ < 19 * s + 60 * k₁`. -/
 theorem lemma1_3_root_span (s P k₁ k₂ : ℕ) (hP : 10 * P < s ^ 2)
     (h1 : s ^ 2 ≤ 2 * (k₁ ^ 2 + P)) (h2 : k₂ ^ 2 + P < s ^ 2) (hlt : k₁ < k₂) :
     60 * k₂ < 19 * s + 60 * k₁ := by
@@ -224,8 +227,10 @@ theorem theorem2_a_tight (h : ℕ) (hh : 4 ≤ h) :
       242000 * h + 242000 := by
   sorry
 
-/-- **Theorem 2(a) (source statement constant)**: exact match to the companion write-up's
-`(9/400) B - [5S + 55(h + 1) + 5 + 5(0.752 h + 0.949) S]` cleared by `400`. -/
+/-- **Theorem 2(a) (source statement constant)**: for `h ≥ 4`,
+`400 * |shellE h| + (1504 * h + 3898) * S + 22000 * h + 24000 ≥ 9 * B` (exact match to
+the companion write-up's `(9/400) B - [5S + 55(h + 1) + 5 + 5(0.752 h + 0.949) S]`
+cleared by `400`). -/
 theorem theorem2_a_source (h : ℕ) (hh : 4 ≤ h) :
     9 * B h ≤ 400 * (shellE h).card + (1504 * h + 3898) * S h +
       22000 * h + 24000 := by

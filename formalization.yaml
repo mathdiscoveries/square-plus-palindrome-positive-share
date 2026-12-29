@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "A positive share of the integers is not a square plus a palindrome"
-  description: "Let E be the set of positive integers not expressible as k^2 + P with k >= 0 and P a base-10 palindrome. This Lean 4 + Mathlib formalization proves in pure kernel (zero sorry, zero native_decide, standard axioms only) that E has positive lower asymptotic density. An elementary upper-strip argument establishes |E ∩ [1, ⌊X⌋]| >= (3/5500) X - (641/110) sqrt(X) + 1 for real X >= 100, lower density >= 3/5500, and even-digit shell share liminf >= 2/33. A mod-11 equidistribution argument establishes an independent full-shell floor of 1/40. A 10-band, mod-110 partition proof sharpens the limiting shell share floors to 11435/100000 along even digit lengths and 1786/100000 along odd digit lengths (with explicit finite floors from D = 16, 19, and 20), yielding lower density >= 837/281941. Companion archive: https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
+  description: "Let E be the set of positive integers not expressible as k^2 + P with k >= 0 and P a base-10 palindrome. This Lean 4 + Mathlib formalization proves in pure kernel (zero sorry in the proved library, zero native_decide, standard axioms only) that E has positive lower asymptotic density. An elementary upper-strip argument establishes |E ∩ [1, ⌊X⌋]| >= (3/5500) X - (641/110) sqrt(X) + 1 for real X >= 100, lower density >= 3/5500, and even-digit shell share liminf >= 2/33. A mod-11 equidistribution argument establishes an independent even-digit full-shell share liminf floor of 1/40. A 10-band, mod-110 partition proof sharpens the limiting shell share floors to 11435/100000 along even digit lengths and 1786/100000 along odd digit lengths (with explicit finite floors from D = 16, 19, and 20), yielding lower density >= 837/281941. Companion archive: https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -78,13 +78,13 @@ sources:
     note: "Background source establishing automata-theoretic additive palindrome results, including sums of base-2, base-3, and base-4 palindromes (distinct from the companion paper)."
   - title: "Palindromes: Density and Divisibility"
     authors:
-      - "H. Schmidt Jr."
+      - "Harvey Schmidt Jr."
     id: "https://doi.org/10.1080/0025570X.1988.11977395"
     type: paper
     location: "Math. Mag. 61 (1988), no. 5, 297-300"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source on density and divisibility of palindromes, including divisibility of even-length base-10 palindromes by 11 (verified from Crossref metadata and zbMATH review; full text unread; distinct from the companion paper)."
+    note: "C01 (lemma1_1_even_pal_dvd_11) independently proves the divisibility of even-length base-10 palindromes by 11 via Mathlib Nat.eleven_dvd_of_palindrome; the paper also treats density and divisibility of palindromes (verified from Crossref metadata and zbMATH review; full text unread; distinct from the companion paper)."
   - title: "Infinitude of Palindromic Almost-Prime Numbers"
     authors:
       - "A. Tuxanidy"
@@ -104,11 +104,31 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source proving that sums of two base-g palindromes have natural density zero (distinct from the companion paper)."
+  - title: "On a conjecture of John Hoffman regarding sums of palindromic numbers"
+    authors:
+      - "Markus Sigg"
+    id: "arXiv:1510.07507"
+    type: paper
+    location: "https://arxiv.org/abs/1510.07507"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Sums of Palindromes: an Approach via Automata"
+    authors:
+      - "Aayush Rajasekaran"
+      - "Jeffrey Shallit"
+      - "Tim Smith"
+    id: "arXiv:1706.10206"
+    type: paper
+    location: "https://arxiv.org/abs/1706.10206"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization of all 24 compared theorems covering Sections 0-3 (zero sorry, zero native_decide, standard axioms only)."
+  scope: "The 24 compared theorems cover the definitions and results of §§2–4 of the current paper. The solution and proof library use zero sorry, zero native_decide and only standard axioms."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -118,14 +138,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud compute"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -144,9 +164,9 @@ alignment:
     - name: "lemma1_2_eligible_pal"
       informal: "**Lemma 1.2 (structure)**: any palindrome `P` occurring in a representation `n = k^2 + P` of an upper-strip element with `n mod 11 ∈ N` has odd length, `1 ≤ P < B/10`, and `B/2 - P ≤ k^2 < B - P`."
     - name: "lemma1_2_eligible_count"
-      informal: "**Lemma 1.2 (count)**: there are exactly `S(h) - 1` eligible positive odd-length palindromes strictly below `B(h)/10`."
+      informal: "**Lemma 1.2 (count)**: for every `h ≥ 1`, there are exactly `S(h) - 1` eligible positive odd-length palindromes strictly below `B(h)/10`."
     - name: "lemma1_3_root_span"
-      informal: "**Lemma 1.3 (root span, square-root-free)**: for `10 * P < s^2`, if `k₁ < k₂` satisfy `s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then `60 * k₂ < 19 * s + 60 * k₁`."
+      informal: "**Lemma 1.3 (root span, square-root-free)**: for natural numbers `s, P, k₁, k₂` with `10 * P < s^2`, if `k₁ < k₂` satisfy `s^2 ≤ 2 * (k₁^2 + P)` and `k₂^2 + P < s^2`, then `60 * k₂ < 19 * s + 60 * k₁`."
     - name: "lemma1_4_root_classes_table"
       informal: "**Lemma 1.4 (table)**: `(g_0, ..., g_10) = (0, 6, 5, 6, 6, 6, 5, 5, 5, 6, 5)`."
     - name: "lemma1_4_root_classes_le"
@@ -170,7 +190,7 @@ alignment:
     - name: "theorem2_a_tight"
       informal: "**Theorem 2(a) (tight proof constant)**: keeping `M₁ = S/2 - 1` exact gives `4400 * |shellE h| + (16544 * h + 41374) * S + 242000 * h + 242000 ≥ 99 * B` for `h ≥ 4`."
     - name: "theorem2_a_source"
-      informal: "**Theorem 2(a) (source statement constant)**: exact match to the companion write-up's `(9/400) B - [5S + 55(h + 1) + 5 + 5(0.752 h + 0.949) S]` cleared by `400`."
+      informal: "**Theorem 2(a) (source statement constant)**: for `h ≥ 4`, `400 * |shellE h| + (1504 * h + 3898) * S + 22000 * h + 24000 ≥ 9 * B` (exact match to the companion write-up's `(9/400) B - [5S + 55(h + 1) + 5 + 5(0.752 h + 0.949) S]` cleared by `400`)."
     - name: "theorem2_a_liminf"
       informal: "**Theorem 2(a) (`liminf` corollary)**: the `liminf`, over even `D`, of the share of `D`-digit integers in `E` is at least `1/40`."
     - name: "theorem2_b_finite_even_16"
@@ -188,4 +208,4 @@ alignment:
     - name: "theorem2_b_lower_density"
       informal: "**Theorem 2(b) (lower asymptotic density)**: the lower density of `E` is at least `837/281941`."
 
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to J. H. Bai, W. D. Banks, J. Cilleruelo, A. Rajasekaran, H. Schmidt Jr., A. Tuxanidy, D. Zakharov, OEIS Foundation Inc., and coauthors cited in sources."
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to J. H. Bai, W. D. Banks, J. Cilleruelo, A. Rajasekaran, Harvey Schmidt Jr., A. Tuxanidy, D. Zakharov, OEIS Foundation Inc., and coauthors cited in sources."

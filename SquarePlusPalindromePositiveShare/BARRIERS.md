@@ -1,6 +1,6 @@
 # Outside-Lean Barriers and Scope Boundaries (`SquarePlusPalindromePositiveShare`)
 
-All 24 compared theorems in `Challenge.lean` (covering Sections 0–3 of the companion write-up, including all 11 Section 1 theorems, all 6 Section 2 theorems, and all 7 Section 3 / Theorem 2(b) finite-partition and lower-density theorems) are proved **100% unconditionally in pure-kernel Lean 4** (`v4.35.0` + Mathlib, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
+All 24 compared theorems in `Challenge.lean` (covering the definitions and results of §§2–4 of the current paper—using companion numbering: all 11 Section 1 theorems, all 6 Section 2 theorems, and all 7 Section 3 / Theorem 2(b) finite-partition and lower-density theorems) are proved **100% unconditionally in pure-kernel Lean 4** (`v4.35.0` + Mathlib, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
 
 In particular, Section 3 (Theorem 2(b)) — which rested on external rational certificates in the original companion write-up — has been completely internalized into pure-kernel Lean 4 via `Section3.lean`, `Section3CertEven.lean`, and `Section3CertOdd.lean`, so **zero numbered lemmas or theorems of the companion write-up remain outside the Lean kernel**.
 
@@ -8,7 +8,7 @@ In particular, Section 3 (Theorem 2(b)) — which rested on external rational ce
 
 - **Cited external hypotheses (`external_hypotheses`):** `0` (none).
 - **Registered open problems (`open_problems`):** `0` (none).
-- **Non-vacuity witnesses:** All 17 binder-bearing compared theorems have direct, kernel-bound, axiom-clean canonical non-vacuity witnesses in `SquarePlusPalindromePositiveShare/Sanity.lean`. The remaining 7 compared theorems (`lemma1_4_root_classes_table`, `theorem1_c`, `theorem1_d`, `theorem2_a_liminf`, `theorem2_b_even_liminf`, `theorem2_b_odd_liminf`, `theorem2_b_lower_density`) are closed 0-binder propositions in the Lean kernel (`binders = 0`).
+- **Hypothesis-satisfiability witnesses:** All 17 binder-bearing compared theorems have direct, kernel-bound, axiom-clean canonical hypothesis-satisfiability witnesses (or binder-inhabitation checks) in `SquarePlusPalindromePositiveShare/Sanity.lean`. The remaining 7 compared theorems (`lemma1_4_root_classes_table`, `theorem1_c`, `theorem1_d`, `theorem2_a_liminf`, `theorem2_b_even_liminf`, `theorem2_b_odd_liminf`, `theorem2_b_lower_density`) are closed 0-binder propositions in the Lean kernel (`binders = 0`).
 
 ## Out-of-Scope Items in the Companion Archive
 
