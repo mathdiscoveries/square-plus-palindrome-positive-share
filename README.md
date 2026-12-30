@@ -25,6 +25,13 @@ lake build
 - **D. Zakharov** (2024), *"Most integers are not a sum of two palindromes"* (`https://doi.org/10.1017/S0305004124000276`) (`arXiv:2402.10808`) — Background source proving that sums of two base-g palindromes have natural density zero (distinct from the companion paper).
 - **Markus Sigg**, *"On a conjecture of John Hoffman regarding sums of palindromic numbers"* (`arXiv:1510.07507`) — Background prior-work reference surfaced in litsearch.
 - **Aayush Rajasekaran, Jeffrey Shallit, and Tim Smith**, *"Sums of Palindromes: an Approach via Automata"* (`arXiv:1706.10206`) — Background prior-work reference surfaced in litsearch.
+- Carlo Sanna, "Additive bases and Niven numbers" ([arXiv:2101.07593](https://arxiv.org/abs/2101.07593)).
+- Artyom Radomskii, "Generalization of Romanoff's theorem" ([arXiv:2211.10741](https://arxiv.org/abs/2211.10741)).
+- Yuchen Ding, Yu-Chen Sun, Li-Yuan Wang, Yutong Xia, "A note on additive complements of the squares" ([arXiv:2211.16810](https://arxiv.org/abs/2211.16810)).
+- Yuchen Ding, Wenguang Zhai, "A generalization of the Romanoff theorem" ([arXiv:2401.15892](https://arxiv.org/abs/2401.15892)).
+- Yuchen Ding, Ben Krause, Csaba Sándor, Yu-Chen Sun, Zihan Zhang, "Cross representations of additive complements of $r$-th powers" ([arXiv:2512.15407](https://arxiv.org/abs/2512.15407)).
+- Aleksandr Tuxanidy, "Distribution of square-free palindromes" ([arXiv:2603.02549](https://arxiv.org/abs/2603.02549)).
+- Michael Harm, Daniel R. Johnston, "The reverse Goldbach problem and a refined Zsiflaw--Legeis theorem" ([arXiv:2605.21876](https://arxiv.org/abs/2605.21876)).
 
 ## Provenance and Review Status
 

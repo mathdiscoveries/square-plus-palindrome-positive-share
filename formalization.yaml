@@ -124,6 +124,78 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference surfaced in litsearch."
+  - title: "Additive bases and Niven numbers"
+    authors:
+      - "Carlo Sanna"
+    id: "arXiv:2101.07593"
+    type: paper
+    location: "https://arxiv.org/abs/2101.07593"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Generalization of Romanoff's theorem"
+    authors:
+      - "Artyom Radomskii"
+    id: "arXiv:2211.10741"
+    type: paper
+    location: "https://arxiv.org/abs/2211.10741"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "A note on additive complements of the squares"
+    authors:
+      - "Yuchen Ding"
+      - "Yu-Chen Sun"
+      - "Li-Yuan Wang"
+      - "Yutong Xia"
+    id: "arXiv:2211.16810"
+    type: paper
+    location: "https://arxiv.org/abs/2211.16810"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "A generalization of the Romanoff theorem"
+    authors:
+      - "Yuchen Ding"
+      - "Wenguang Zhai"
+    id: "arXiv:2401.15892"
+    type: paper
+    location: "https://arxiv.org/abs/2401.15892"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Cross representations of additive complements of $r$-th powers"
+    authors:
+      - "Yuchen Ding"
+      - "Ben Krause"
+      - "Csaba Sándor"
+      - "Yu-Chen Sun"
+      - "Zihan Zhang"
+    id: "arXiv:2512.15407"
+    type: paper
+    location: "https://arxiv.org/abs/2512.15407"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Distribution of square-free palindromes"
+    authors:
+      - "Aleksandr Tuxanidy"
+    id: "arXiv:2603.02549"
+    type: paper
+    location: "https://arxiv.org/abs/2603.02549"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "The reverse Goldbach problem and a refined Zsiflaw--Legeis theorem"
+    authors:
+      - "Michael Harm"
+      - "Daniel R. Johnston"
+    id: "arXiv:2605.21876"
+    type: paper
+    location: "https://arxiv.org/abs/2605.21876"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
