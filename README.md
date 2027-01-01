@@ -1,4 +1,4 @@
-# A positive share of the integers is not a square plus a palindrome
+# Integers not representable as a square plus a palindrome
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 

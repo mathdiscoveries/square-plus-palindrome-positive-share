@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "A positive share of the integers is not a square plus a palindrome"
+title: "Integers not representable as a square plus a palindrome"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

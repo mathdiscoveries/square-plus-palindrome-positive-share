@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A positive share of the integers is not a square plus a palindrome"
+  name: "Integers not representable as a square plus a palindrome"
   description: "Let E be the set of positive integers not expressible as k^2 + P with k >= 0 and P a base-10 palindrome. This Lean 4 + Mathlib formalization proves in pure kernel (zero sorry in the proved library, zero native_decide, standard axioms only) that E has positive lower asymptotic density. An elementary upper-strip argument establishes |E ∩ [1, ⌊X⌋]| >= (3/5500) X - (641/110) sqrt(X) + 1 for real X >= 100, lower density >= 3/5500, and even-digit shell share liminf >= 2/33. A mod-11 equidistribution argument establishes an independent even-digit full-shell share liminf floor of 1/40. A 10-band, mod-110 partition proof sharpens the limiting shell share floors to 11435/100000 along even digit lengths and 1786/100000 along odd digit lengths (with explicit finite floors from D = 16, 19, and 20), yielding lower density >= 837/281941. Companion archive: https://mathdiscoveries.org/results/square-plus-palindrome-positive-share"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["11B13", "11A63"]
 
 sources:
-  - title: "A positive share of the integers is not a square plus a palindrome"
+  - title: "Integers not representable as a square plus a palindrome"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24768981"
