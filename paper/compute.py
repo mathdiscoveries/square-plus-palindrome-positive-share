@@ -39,7 +39,7 @@ def floor_dec(val: Fraction, digits: int, commas: bool = False) -> str:
 
 
 def gen_palindromes_up_to(limit: int) -> list[int]:
-    """Return all base-10 palindromes P with 0 <= P < limit."""
+    """For a positive integer limit, return all base-10 palindromes P with 0 <= P < limit."""
     pals = [0]
     max_len = len(str(max(1, limit - 1)))
     for length in range(1, max_len + 1):
@@ -104,7 +104,7 @@ def exact_census_up_to_1e6() -> tuple[dict[int, tuple[int, int, int]], list[int]
 
 
 def check_lemma_2_1_small() -> tuple[int, int]:
-    """Exhaustively check Lemmas 12 and 14 deviations for odd lengths 3, 5, 7."""
+    """Check all Lemma 14 prefixes and the three Lemma 12 leading sets 1–4, 5–9 and 1–9 for odd lengths 3, 5, 7."""
     max_block_num = 0
     max_prefix_num = 0
     for j in (1, 2, 3):
