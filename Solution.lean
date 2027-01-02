@@ -8,7 +8,7 @@ module
 public import SquarePlusPalindromePositiveShare
 
 /-!
-# Palomar Solution: A positive share of the integers is not a square plus a palindrome
+# Palomar Solution: Integers not representable as a square plus a palindrome
 
 Re-exports the proved theorems of `SquarePlusPalindromePositiveShare` matching `Challenge.lean`
 (`comparator.json`). Zero `sorry`, zero `native_decide`, standard axioms only.

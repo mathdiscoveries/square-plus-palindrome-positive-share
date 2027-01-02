@@ -12,9 +12,9 @@
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "11767ba170455273d7f2962f9c527aa582df68518785b741337e22d4ef518d3e",
+      "source_sha256": "a505fdeb6e04eabc648600cc51c1816355b204d7a57cc864cabf3d4745920414",
       "source_lines": 295,
-      "reader_sha256": "11767ba170455273d7f2962f9c527aa582df68518785b741337e22d4ef518d3e",
+      "reader_sha256": "a505fdeb6e04eabc648600cc51c1816355b204d7a57cc864cabf3d4745920414",
       "reader_lines": 295,
       "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "d650201de3780afcb2a348fa5b3c9bdc76fb5a7a6ca6240a568b4987fe4af0f8",
@@ -229,11 +229,45 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "7b19f6b13290e2ac349215aa6c8d37227920862d22fa7f55aed5b1ec5765de50",
-      "source_lines": 38,
-      "reader_sha256": "2f621698834a72177b37bb9efd10dd7eac88cd2da1a49fee7b45bd3cd5a3f6ee",
-      "reader_lines": 40,
+      "source_sha256": "e9eff2ce31a9f2feeed27fc8e41d0f5476fb9be5a5b8204ff757fa358a0eceed",
+      "source_lines": 46,
+      "reader_sha256": "915d07361db99d9b3155a1fa48473184791b04c65fd5c9e94c340e03a9a20197",
+      "reader_lines": 48,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "Solution.lean",
+      "source_sha256": "81fd3b0f040a05a1f99825bde699a20d882643d284c1909123bf548d96b3b985",
+      "source_lines": 16,
+      "reader_sha256": "81fd3b0f040a05a1f99825bde699a20d882643d284c1909123bf548d96b3b985",
+      "reader_lines": 16,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0c2dfdfc44fbfe9cc76743d94cca9958efec912d32318aadf37bd1e376ae05c3",
+      "dossier_code_sha256": "1170bb0b96eee5cc4b3c73cd8949a7a6898f379a6d67b61073c382f92aa56d06",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SquarePlusPalindromePositiveShare/Basic.lean",
+      "source_sha256": "ee4da16e64f608c2e307cc782dc2002e7d8e81f5c4f4f455112e9d1a1f936fff",
+      "source_lines": 30,
+      "reader_sha256": "ee4da16e64f608c2e307cc782dc2002e7d8e81f5c4f4f455112e9d1a1f936fff",
+      "reader_lines": 30,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2e00dd7c2d39318d67b3f0375c2f78329a39bc01b1753224cd3620fe8b9ba3b4",
+      "dossier_code_sha256": "e119c3029695cfefc3fe7942eab0e935b70d4e00ded8dcd2ac9c2c60dfb67904",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ]
     },
     {
       "path": "SquarePlusPalindromePositiveShare/Defs.lean",
@@ -319,9 +353,9 @@
     },
     {
       "path": "SquarePlusPalindromePositiveShare/Sanity.lean",
-      "source_sha256": "506a8e816180ec1b420e4a4505db20cf3b8caccfdc405be3d370fecc9423ae41",
+      "source_sha256": "eb28f575a440f55b80fae07685046c57eb75cdf0b2839ff8d2f1c72fb07a9adb",
       "source_lines": 240,
-      "reader_sha256": "506a8e816180ec1b420e4a4505db20cf3b8caccfdc405be3d370fecc9423ae41",
+      "reader_sha256": "eb28f575a440f55b80fae07685046c57eb75cdf0b2839ff8d2f1c72fb07a9adb",
       "reader_lines": 240,
       "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "4b9e09b144f294c28caba9c8073b36228484d03fdaca2ae9a1983eaa1744c374",
@@ -784,6 +818,23 @@
       ]
     },
     {
+      "path": "SquarePlusPalindromePositiveShare/Verify.lean",
+      "source_sha256": "37d41ed54d2aedb35c388227c32a1c72f52ab24c90727a419d62733d01722ea9",
+      "source_lines": 882,
+      "reader_sha256": "37d41ed54d2aedb35c388227c32a1c72f52ab24c90727a419d62733d01722ea9",
+      "reader_lines": 882,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6cfb40995915602583f1a0c85bcdb752283e1bc67c2cdd56169fb7403cdf9ceb",
+      "dossier_code_sha256": "aa91fe461c6d7926e1909371563640d0f47c8acca4552d455670c8ed0ccf3917",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "SquarePlusPalindromePositiveShare/fidelity-packet.json",
       "source_sha256": "a3d3075a781f213d324d97b498a6f29398d10c5d5d73dfce2c756ba57443fbad",
       "source_lines": 415,
@@ -795,24 +846,24 @@
       "path": "SquarePlusPalindromePositiveShare/fidelity.json",
       "source_sha256": "fbe02a930bff3b940d2e0c232bb79ffac11fcc94e61486171c0cf60066c64e65",
       "source_lines": 432,
-      "reader_sha256": "52ed9d841b51446908ff4231fa56eb97b8b89fd2c2b682f92bc0b8eb7943deb3",
-      "reader_lines": 414,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "7a25ab04ccb28c1bb3c4db693b6f1748d5a58107d5f6d7b705e1584bfade310d",
+      "reader_lines": 415,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "SquarePlusPalindromePositiveShare/receipt.json",
-      "source_sha256": "d4d351918df23fbc9522a722694ed4fa951635e5465d53992f1d8b5fbb5ebe6c",
-      "source_lines": 3957,
-      "reader_sha256": "d95b30d73b9944ae1c5b36eab4630462d2f860153c112a8a9eb21f3e74423770",
-      "reader_lines": 3607,
+      "source_sha256": "5bb9f187008afaf7c5dfb221e777aa70368bdcfcb9b8e1c8040ac0fd20dc426e",
+      "source_lines": 3976,
+      "reader_sha256": "2f05117e8a10591c087bb242091ecad1dfe41dd89c3bbe82b44eb147c3af6c9b",
+      "reader_lines": 3608,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "1ef74a8cbd48663888466c400ce22e955afad7abca358c2c4507e5bea93d5de0",
-      "source_lines": 283,
-      "reader_sha256": "2e34e359121c2cc2776b06e62c29b152ffa998cf985bd52c4b6bd256fdcbe188",
-      "reader_lines": 283,
+      "source_sha256": "6000e14cbdc64b9c6b2511ffff734202259095853f709a3f4b8958957b3be3f0",
+      "source_lines": 287,
+      "reader_sha256": "89ab2ca837ccc1c538bad49f686f27f9024549bd1a14ea7cd42db5cfe8a6a703",
+      "reader_lines": 287,
       "summary": "standalone reader metadata export"
     },
     {

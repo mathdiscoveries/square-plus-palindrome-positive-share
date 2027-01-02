@@ -12,7 +12,7 @@ public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
-# Statements for `SquarePlusPalindromePositiveShare`: A positive share of the integers is not a square plus a palindrome
+# Statements for `SquarePlusPalindromePositiveShare`: Integers not representable as a square plus a palindrome
 
 Statement-first specification for the definitions and bounds in §§2–4 of the
 current paper on the exception set `E` of positive integers not expressible as a
@@ -20,7 +20,7 @@ square plus a base-10 palindrome. The lemma and theorem identifiers below use
 companion numbering:
 
 * Lemma 1.1 (`lemma1_1_even_pal_dvd_11`): every even-length base-10 palindrome is
-  divisible by 11 (wraps Mathlib `Nat.eleven_dvd_of_palindrome`).
+  divisible by 11 (the library applies Mathlib `Nat.eleven_dvd_of_palindrome`).
   Both §2 and Lean give zero the empty digit list of length `0`. Zero is a
   palindrome divisible by `11`. Eligibility in Lemma 1.2 requires a positive
   palindrome (`1 ≤ P`).

@@ -34,7 +34,7 @@ sources:
     location: "Math. Comp. 87 (2018), no. 314, 3023-3055; arXiv:1602.06208"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source establishing additive palindrome representations in every base g >= 5 (distinct from the companion paper)."
+    note: "Background source establishing additive palindrome representations in every base g >= 5 (distinct from the companion paper). Read: the abstract, and the theorem on sums of two palindromes with its proof."
   - title: "Quotients of Palindromic and Antipalindromic Numbers"
     authors:
       - "J. H. Bai"
@@ -46,7 +46,7 @@ sources:
     location: "arXiv:2202.13694 (2022)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source studying density bounds for palindromic number sets (distinct from the companion paper)."
+    note: "Background source studying density bounds for palindromic number sets (distinct from the companion paper). Read: the abstract, and the theorem and corollary on the density of the unrepresentable integers."
   - title: "Every natural number is the sum of forty-nine palindromes"
     authors:
       - "W. D. Banks"
@@ -55,7 +55,7 @@ sources:
     location: "Integers 16 (2016), Paper A3; arXiv:1508.04721"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source proving that every natural number is the sum of forty-nine decimal palindromes (distinct from the companion paper)."
+    note: "Background source proving that every natural number is the sum of forty-nine decimal palindromes (distinct from the companion paper). Abstract read; full text unread."
   - title: "Entry A002113: Palindromes in base 10"
     authors:
       - "OEIS Foundation Inc."
@@ -64,7 +64,7 @@ sources:
     location: "https://oeis.org/A002113"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background reference sequence for base-10 palindromes (distinct from the companion paper)."
+    note: "Background reference sequence for base-10 palindromes (distinct from the companion paper). Entry read."
   - title: "Additive Number Theory via Automata Theory"
     authors:
       - "A. Rajasekaran"
@@ -75,7 +75,7 @@ sources:
     location: "Theory Comput. Syst. 64 (2020), no. 3, 542-567"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source establishing automata-theoretic additive palindrome results, including sums of base-2, base-3, and base-4 palindromes (distinct from the companion paper)."
+    note: "Background source establishing automata-theoretic additive palindrome results, including sums of base-2, base-3, and base-4 palindromes (distinct from the companion paper). Journal abstract read; full text unread."
   - title: "Palindromes: Density and Divisibility"
     authors:
       - "Harvey Schmidt Jr."
@@ -92,9 +92,9 @@ sources:
     id: "https://doi.org/10.1093/imrn/rnae174"
     type: paper
     location: "Int. Math. Res. Not. IMRN 2024 (2024), no. 18, 12466-12503; arXiv:2307.16637"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background source establishing equidistribution estimates for palindromes in residue classes and infinitude of palindromic almost-primes (distinct from the companion paper)."
+    note: "C01 (lemma1_1_even_pal_dvd_11) independently proves, via Mathlib Nat.eleven_dvd_of_palindrome, the base-10 case of a fact stated in this paper: every base-b palindrome with an even number of digits is divisible by b + 1. The paper's main results are equidistribution estimates for palindromes in residue classes and the infinitude of palindromic almost-primes (distinct from the companion paper). Read: the abstract and the introduction's setup, where the fact stands; not read in full."
   - title: "Most integers are not a sum of two palindromes"
     authors:
       - "D. Zakharov"
@@ -103,7 +103,7 @@ sources:
     location: "Math. Proc. Cambridge Philos. Soc. 177 (2024), no. 2, 363-366; arXiv:2402.10808"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source proving that sums of two base-g palindromes have natural density zero (distinct from the companion paper)."
+    note: "Background source proving that sums of two base-g palindromes have natural density zero (distinct from the companion paper). Full text read."
   - title: "On a conjecture of John Hoffman regarding sums of palindromic numbers"
     authors:
       - "Markus Sigg"
@@ -112,7 +112,7 @@ sources:
     location: "https://arxiv.org/abs/1510.07507"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source disproving the conjecture that every sufficiently large n is a sum of three palindromes, one of which can be the largest or second largest palindrome not exceeding n. Abstract read; full text unread."
   - title: "Sums of Palindromes: an Approach via Automata"
     authors:
       - "Aayush Rajasekaran"
@@ -123,7 +123,7 @@ sources:
     location: "https://arxiv.org/abs/1706.10206"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source proving that every natural number is a sum of at most four base-2 palindromes, with similar results for bases 3 and 4. Abstract read; full text unread."
   - title: "Additive bases and Niven numbers"
     authors:
       - "Carlo Sanna"
@@ -132,7 +132,7 @@ sources:
     location: "https://arxiv.org/abs/2101.07593"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source proving, under Hooley's Riemann Hypothesis, that the base-g Niven numbers form an additive basis. Abstract read; full text unread."
   - title: "Generalization of Romanoff's theorem"
     authors:
       - "Artyom Radomskii"
@@ -141,7 +141,7 @@ sources:
     location: "https://arxiv.org/abs/2211.10741"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source counting the integers that are a prime plus an exponential value, a question of the type Romanoff studied. Abstract read; full text unread."
   - title: "A note on additive complements of the squares"
     authors:
       - "Yuchen Ding"
@@ -153,7 +153,7 @@ sources:
     location: "https://arxiv.org/abs/2211.16810"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source bounding from below the summed representation counts of additive complements of the squares. Abstract read; full text unread."
   - title: "A generalization of the Romanoff theorem"
     authors:
       - "Yuchen Ding"
@@ -163,7 +163,7 @@ sources:
     location: "https://arxiv.org/abs/2401.15892"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source on the positive lower density of the odd integers that are a prime plus powers of 2 with exponents floor(k^r). Abstract read; full text unread."
   - title: "Cross representations of additive complements of $r$-th powers"
     authors:
       - "Yuchen Ding"
@@ -176,7 +176,7 @@ sources:
     location: "https://arxiv.org/abs/2512.15407"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source bounding from below the summed representation counts of additive complements of the r-th powers. Abstract read; full text unread."
   - title: "Distribution of square-free palindromes"
     authors:
       - "Aleksandr Tuxanidy"
@@ -185,7 +185,7 @@ sources:
     location: "https://arxiv.org/abs/2603.02549"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source establishing an exponent of distribution 1/16 for square-free palindromes. Abstract read; full text unread."
   - title: "The reverse Goldbach problem and a refined Zsiflaw--Legeis theorem"
     authors:
       - "Michael Harm"
@@ -195,9 +195,13 @@ sources:
     location: "https://arxiv.org/abs/2605.21876"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "Background source on sums of primes, reversed primes and square-free numbers. Abstract read; full text unread."
 
-related_formalizations: []
+related_formalizations:
+  - title: "Nat.eleven_dvd_of_palindrome (Mathlib/Data/Nat/Digits/Div.lean)"
+    id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/Digits/Div.lean"
+    relationship: builds-on
+    note: "Mathlib, at the revision pinned in lake-manifest.json (v4.35.0), already proves that a natural number whose base-10 digit list is a palindrome of even length is divisible by 11. It supplies the compared statement lemma1_1_even_pal_dvd_11: the library proof applies Nat.eleven_dvd_of_palindrome directly."
 
 status:
   scope: "The 24 compared theorems cover the definitions and results of §§2–4 of the current paper. The solution and proof library use zero sorry, zero native_decide and only standard axioms."

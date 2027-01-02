@@ -10,8 +10,8 @@ public import SquarePlusPalindromePositiveShare
 /-!
 # SquarePlusPalindromePositiveShare Verification Entrypoint
 
-Every main theorem exported by this library has its axiom footprint printed
-below and restricted to `{propext, Classical.choice, Quot.sound}` (`allow_native_decide: false`).
+Each declaration explicitly listed below has its axiom footprint printed. It stays
+within `{propext, Classical.choice, Quot.sound}` (`allow_native_decide: false`).
 -/
 
 #print axioms SquarePlusPalindromePositiveShare.lemma1_1_even_pal_dvd_11
@@ -39,7 +39,7 @@ below and restricted to `{propext, Classical.choice, Quot.sound}` (`allow_native
 #print axioms SquarePlusPalindromePositiveShare.theorem2_b_shell_floors_to_density
 #print axioms SquarePlusPalindromePositiveShare.theorem2_b_lower_density
 
--- Remaining public theorems across the import closure (840)
+-- Further declarations of the library modules (840)
 #print axioms SquarePlusPalindromePositiveShare.B_eq_S_sq
 #print axioms SquarePlusPalindromePositiveShare.B_eq_pow_two_mul
 #print axioms SquarePlusPalindromePositiveShare.B_eq_ten_mul

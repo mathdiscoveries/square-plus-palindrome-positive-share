@@ -12,9 +12,9 @@ public import SquarePlusPalindromePositiveShare.Section3
 /-!
 # Public theorem entrypoint for `SquarePlusPalindromePositiveShare`
 
-Re-exports all 24 specification theorems proved in pure kernel (`0 sorry`,
-`0 native_decide`, standard 3 axioms `[propext, Classical.choice, Quot.sound]`),
-matching `Challenge.lean` verbatim:
+Re-exports the library's 24 theorems, proved in pure kernel (`0 sorry`, `0 native_decide`,
+no axioms beyond the standard `[propext, Classical.choice, Quot.sound]`), whose
+statements match those in `Challenge.lean` verbatim:
 * `lemma1_1_even_pal_dvd_11`
 * `lemma1_2_eligible_pal`, `lemma1_2_eligible_count`
 * `lemma1_3_root_span`

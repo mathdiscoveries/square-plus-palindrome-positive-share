@@ -11,7 +11,7 @@ public import Mathlib.Tactic.NormNum
 /-!
 # Sanity checks for `SquarePlusPalindromePositiveShare`
 
-Affirmative and negative kernel-checked tests for all 13 definitions in `Challenge.lean`,
+Affirmative and negative kernel-checked tests for the library's copies of all 13 definitions in `Challenge.lean`,
 plus exact canonical hypothesis-satisfiability witnesses (and binder-inhabitation checks) for all 17 binder-bearing specification theorems.
 Zero `sorry`, zero `native_decide`.
 

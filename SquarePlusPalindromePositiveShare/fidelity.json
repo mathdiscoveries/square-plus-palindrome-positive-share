@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "34c6d05bd06550dcc0a3c9f251a4cd671df308f5232efaa6240ce23b7e935fd6",
+  "sources_sha256": "70d1f040b7fca69164dd4a8c0b13d01bd4147d85753f553b62081493fd2393be",
   "scope": {
     "axiom_reports": 864,
     "compared_theorems": 24,
@@ -410,5 +410,6 @@
   "verdict": "PASS",
   "blocking_reds": 0,
   "external_hypotheses": [],
-  "open_problems": []
+  "open_problems": [],
+  "shipped_source_files": 10
 }
